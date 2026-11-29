@@ -42,7 +42,16 @@ format() {
   set -x
 
   # https://google.github.io/styleguide/shellguide.html
-  shfmt -i 2 -ci -bn -s -w "${SOURCES[@]}" "${BASHFILES[@]}" "${DIST_SCRIPTS[@]}"
+  shfmt \
+    -i 2 -ci -bn -s -w \
+    "${BASHFILES[@]}" \
+    "${DIST_SCRIPTS[@]}" \
+    "${COMPLETIONS_PATH}/bx.bash" \
+    "${SOURCES[@]}"
+
+  shfmt \
+    -i 2 -ci -bn -s -w -ln=zsh \
+    "${COMPLETIONS_PATH}/bx.zsh"
 }
 
 lint() {
@@ -50,7 +59,15 @@ lint() {
 
   set -x
 
-  shellcheck --shell bash ${args+"${args[@]}"} "${SOURCES[@]}" "${BASHFILES[@]}" "${DIST_SCRIPTS[@]}"
+  shellcheck \
+    --shell bash ${args+"${args[@]}"} \
+    "${SOURCES[@]}" \
+    "${DIST_SCRIPTS[@]}" \
+    "${COMPLETIONS_PATH}/bx.bash" \
+    "${BASHFILES[@]}"
+
+  # shelcheck does not support zsh, but it should be fine for our need.
+  shellcheck --shell bash ${args+"${args[@]}"} "${COMPLETIONS_PATH}/bx.zsh"
 }
 
 man::lint() {
@@ -93,28 +110,17 @@ dist() {
 
   set -x
 
-  mkdir -p "${dist_bin_path}"
+  mkdir -p "${dist_bx_path}"
 
   _changelog::without_unreleased >"${dist_bx_path}/CHANGELOG.md"
 
-  cp -r "${ROOT_PATH}/LICENSE" \
-    "${dist_bx_path}/LICENSE"
-  cp -r "${ROOT_PATH}/dist.bashfile" \
-    "${dist_bx_path}/Bashfile"
-  cp -r "${BIN_PATH}/${bx_name}" \
-    "${dist_bin_path}/${bx_name}"
-  cp -r "${BIN_PATH}/${bx_name}-update" \
-    "${dist_bin_path}/${bx_name}-update"
-  cp -r "${BIN_PATH}/${bx_name}-uninstall" \
-    "${dist_bin_path}/${bx_name}-uninstall"
-  cp -r "${COMPLETIONS_PATH}" \
-    "${dist_completions_path}"
-  cp -r "${MAN_PATH}" \
-    "${dist_man_path}"
-  cp -r "${SKILLS_PATH}" \
-    "${dist_skills_path}"
-  cp -r "${SRC_PATH}" \
-    "${dist_src_path}"
+  cp -r "${ROOT_PATH}/LICENSE" "${dist_bx_path}/LICENSE"
+  cp -r "${ROOT_PATH}/dist.bashfile" "${dist_bx_path}/Bashfile"
+  cp -r "${BIN_PATH}" "${dist_bin_path}"
+  cp -r "${COMPLETIONS_PATH}" "${dist_completions_path}"
+  cp -r "${MAN_PATH}" "${dist_man_path}"
+  cp -r "${SKILLS_PATH}" "${dist_skills_path}"
+  cp -r "${SRC_PATH}" "${dist_src_path}"
 
   tar -czf "${bx_archive_path}" -C "${dist_path}" "${bx_dirname}"
   rm -rf "${dist_bx_path}"

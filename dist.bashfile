@@ -16,40 +16,22 @@ install() {
 
   local shell
   local config_path
-  local config_lines
-  local apply_instruction
+  local config_line
 
   shell="$(basename "${SHELL:-}")"
+  config_line="eval \"\$(${BIN_PATH}/bx-shellenv)\""
 
   case "${shell}" in
     sh | dash)
       config_path="${HOME}/.profile"
-      config_lines=("export PATH=${BIN_PATH}:\${PATH}")
-      apply_instruction="export PATH=\"${BIN_PATH}:\${PATH}\""
       ;;
 
-    bash)
+    bash | zsh)
       config_path="${HOME}/.${shell}rc"
-      config_lines=(
-        "export PATH=${BIN_PATH}:\${PATH}"
-        "source \"${COMPLETIONS_PATH}/bx.bash\""
-      )
-      apply_instruction="export PATH=\"${BIN_PATH}:\${PATH}\""
-      ;;
-
-    zsh)
-      config_path="${HOME}/.${shell}rc"
-      config_lines=(
-        "export PATH=${BIN_PATH}:\${PATH}"
-        "fpath=(\"${COMPLETIONS_PATH}\" \${fpath}) && autoload -Uz compinit && compinit"
-      )
-      apply_instruction="export PATH=\"${BIN_PATH}:\${PATH}\""
       ;;
 
     fish)
       config_path="${HOME}/.config/fish/config.fish"
-      config_lines=("fish_add_path ${BIN_PATH}")
-      apply_instruction="fish_add_path \"${BIN_PATH}\""
       ;;
 
     *)
@@ -59,18 +41,15 @@ install() {
       ;;
   esac
 
-  local config_line
-  for config_line in "${config_lines[@]}"; do
-    if ! grep -qsxF "${config_line}" "${config_path}" 2>/dev/null; then
-      printf "\n%s" "${config_line}" >>"${config_path}"
-    fi
-  done
+  if ! grep -qsxF "${config_line}" "${config_path}" 2>/dev/null; then
+    printf "\n%s" "${config_line}" >>"${config_path}"
+  fi
 
   cat <<-INFO
 		${__BX_CONSTANT_COMMAND_NAME__} is installed in ${config_path}
 
 		To use ${__BX_CONSTANT_COMMAND_NAME__} right now, execute the following in your terminal:
-		  ${apply_instruction}
+		  ${config_line}
 	INFO
 }
 
@@ -91,16 +70,20 @@ uninstall() {
   local config_lines
 
   shell="$(basename "${SHELL:-}")"
+  # TODO: Remove cleanup in v1.0.0.
+  # The rest of the config lines installed below are config lines added by
+  # previous installers.
+  config_lines=("eval \"\$(${BIN_PATH}/bx-shellenv)\"")
 
   case "${shell}" in
     sh | dash)
       config_path="${HOME}/.profile"
-      config_lines=("export PATH=${BIN_PATH}:\${PATH}")
+      config_lines+=("export PATH=${BIN_PATH}:\${PATH}")
       ;;
 
     bash)
       config_path="${HOME}/.${shell}rc"
-      config_lines=(
+      config_lines+=(
         "export PATH=${BIN_PATH}:\${PATH}"
         "source \"${COMPLETIONS_PATH}/bx.bash\""
       )
@@ -108,7 +91,7 @@ uninstall() {
 
     zsh)
       config_path="${HOME}/.${shell}rc"
-      config_lines=(
+      config_lines+=(
         "export PATH=${BIN_PATH}:\${PATH}"
         "fpath=(\"${COMPLETIONS_PATH}\" \${fpath}) && autoload -Uz compinit && compinit"
       )
@@ -116,7 +99,7 @@ uninstall() {
 
     fish)
       config_path="${HOME}/.config/fish/config.fish"
-      config_lines=("fish_add_path ${BIN_PATH}")
+      config_lines+=("fish_add_path ${BIN_PATH}")
       ;;
 
     *)
@@ -126,7 +109,7 @@ uninstall() {
       ;;
   esac
 
-  if grep -qsxF "${config_lines[0]}" "${config_path}" 2>/dev/null; then
+  if grep -qsF "${BIN_PATH}" "${config_path}" 2>/dev/null; then
     local new_config
     local config_line
 

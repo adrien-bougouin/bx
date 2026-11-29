@@ -4,8 +4,15 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
+**Important:** Updating users should edit their shell configuration (`.bashrc`, `.zshrc`, etc.) to use `eval "$(<install-path>/bin/bx-shellenv)"` instead of the previous `export PATH="<install-path>/bin:${PATH}"`.
+Bash users using completions should also remove `source "<install-path>/completions/bx.bash"`, because the new configuration expression covers it too.
+Zsh users should place the `eval` line after `autoload -Uz compinit && compinit`.
+
 ### Added
-- Recipe completion in Zsh shell. Existing users can enable it by adding the completions directory to `fpath` and running `compinit` in `~/.zshrc`.
+- Recipe completion in Zsh shell. Existing users can enable it by switching to `eval "$(<install-path>/bin/bx-shellenv)"` in their `.zshrc`.
+
+### Changed
+- Update shell configuration to a single `bx-shellenv` call: `eval "$(<install-path>/bin/bx-shellenv)"`.
 
 ## [0.19.0] - 2026-11-27
 ### Added
