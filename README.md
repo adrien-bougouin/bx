@@ -87,15 +87,23 @@ bx format 'lint --some-lint-option'
 ```
 
 ### Shell completion
-On Bash, a fresh install also adds a line to `~/.bashrc` that loads recipe-name completion.
+On Bash, a fresh install adds a line to `~/.bashrc` that loads recipe-name completion.
+On Zsh, it adds the completions directory to `fpath` in `~/.zshrc` and initializes the completion system.
 
 Press `Tab` after `bx`, or after an already-typed recipe, to complete the next recipe name from the current `Bashfile`, or from the file selected with `-f`.
-Completion is Bash-only and has no effect on other shells (yet).
+If no recipe name matches, both shells fall back to filename completion, which also helps when choosing a Bashfile with `-f`.
+Completion is available for Bash and Zsh, and has no effect on other shells (yet).
 
-For installs made before completion was available, add the following line to your shell configuration:
+For installs made before completion was available, add the relevant lines to your shell configuration:
 
 ```bash
+# Bash (~/.bashrc)
 source "<install-path>/completions/bx.bash"
+```
+
+```zsh
+# Zsh (~/.zshrc)
+fpath=("<install-path>/completions" $fpath) && autoload -Uz compinit && compinit
 ```
 
 ### Recipe annotations

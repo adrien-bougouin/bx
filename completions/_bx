@@ -1,0 +1,38 @@
+#compdef bx
+#
+# Zsh completion for bx recipes.
+
+_bx() {
+  local completion_args
+  local candidates
+  local output
+
+  # Fast fallback to file completion when there are no recipe candidates or when
+  # current word is a bx option.
+  if ((CURRENT < 2)) || [[ ${words[CURRENT]} == -* ]]; then
+    _files
+
+    return 0
+  fi
+
+  local index
+  for ((index = 2; index <= CURRENT; index++)); do
+    completion_args+=("${words[index]}")
+  done
+
+  output="$(bx --completion-list "${completion_args[@]}" 2>/dev/null)"
+
+  # Fall back to file completion when there are no recipe candidates.
+  if [[ -z ${output} ]]; then
+    _files
+
+    return 0
+  fi
+
+  local recipe
+  while IFS= read -r recipe; do
+    candidates+=("${recipe}")
+  done <<<"${output}"
+
+  compadd -- "${candidates[@]}"
+}

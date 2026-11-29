@@ -6,7 +6,7 @@ install() {
   @help \
     "Supported shells: sh, dash, bash, zsh, and fish." \
     "Add ${__BX_CONSTANT_COMMAND_NAME__} binaries to binary path." \
-    "Also install ${__BX_CONSTANT_COMMAND_NAME__} completion for bash users."
+    "Also install ${__BX_CONSTANT_COMMAND_NAME__} completion for bash and zsh users."
 
   if command -v "${__BX_CONSTANT_COMMAND_NAME__}" &>/dev/null; then
     printf "%s\n" "${__BX_CONSTANT_COMMAND_NAME__} is already installed!" >&2
@@ -39,7 +39,10 @@ install() {
 
     zsh)
       config_path="${HOME}/.${shell}rc"
-      config_lines=("export PATH=${BIN_PATH}:\${PATH}")
+      config_lines=(
+        "export PATH=${BIN_PATH}:\${PATH}"
+        "fpath=(\"${COMPLETIONS_PATH}\" \${fpath}) && autoload -Uz compinit && compinit"
+      )
       apply_instruction="export PATH=\"${BIN_PATH}:\${PATH}\""
       ;;
 
@@ -105,7 +108,10 @@ uninstall() {
 
     zsh)
       config_path="${HOME}/.${shell}rc"
-      config_lines=("export PATH=${BIN_PATH}:\${PATH}")
+      config_lines=(
+        "export PATH=${BIN_PATH}:\${PATH}"
+        "fpath=(\"${COMPLETIONS_PATH}\" \${fpath}) && autoload -Uz compinit && compinit"
+      )
       ;;
 
     fish)
