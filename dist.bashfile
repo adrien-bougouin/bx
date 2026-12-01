@@ -19,19 +19,21 @@ install() {
   local config_line
 
   shell="$(basename "${SHELL:-}")"
-  config_line="eval \"\$(${BIN_PATH}/bx-shellenv)\""
 
   case "${shell}" in
     sh | dash)
       config_path="${HOME}/.profile"
+      config_line="eval \"\$(${BIN_PATH}/bx-shellenv ${shell})\""
       ;;
 
     bash | zsh)
       config_path="${HOME}/.${shell}rc"
+      config_line="eval \"\$(${BIN_PATH}/bx-shellenv ${shell})\""
       ;;
 
     fish)
       config_path="${HOME}/.config/fish/config.fish"
+      config_line="${BIN_PATH}/bx-shellenv fish | source"
       ;;
 
     *)
@@ -70,20 +72,29 @@ uninstall() {
   local config_lines
 
   shell="$(basename "${SHELL:-}")"
-  # TODO: Remove cleanup in v1.0.0.
-  # The rest of the config lines installed below are config lines added by
-  # previous installers.
-  config_lines=("eval \"\$(${BIN_PATH}/bx-shellenv)\"")
+  config_lines=()
 
   case "${shell}" in
     sh | dash)
       config_path="${HOME}/.profile"
-      config_lines+=("export PATH=${BIN_PATH}:\${PATH}")
+      config_lines+=(
+        "eval \"\$(${BIN_PATH}/bx-shellenv ${shell})\""
+        # TODO: Remove cleanup in v1.0.0.
+        # The rest of the config lines installed below are config lines added by
+        # previous installers.
+        "eval \"\$(${BIN_PATH}/bx-shellenv)\""
+        "export PATH=${BIN_PATH}:\${PATH}"
+      )
       ;;
 
     bash)
       config_path="${HOME}/.${shell}rc"
       config_lines+=(
+        "eval \"\$(${BIN_PATH}/bx-shellenv ${shell})\""
+        # TODO: Remove cleanup in v1.0.0.
+        # The rest of the config lines installed below are config lines added by
+        # previous installers.
+        "eval \"\$(${BIN_PATH}/bx-shellenv)\""
         "export PATH=${BIN_PATH}:\${PATH}"
         "source \"${COMPLETIONS_PATH}/bx.bash\""
       )
@@ -92,6 +103,11 @@ uninstall() {
     zsh)
       config_path="${HOME}/.${shell}rc"
       config_lines+=(
+        "eval \"\$(${BIN_PATH}/bx-shellenv ${shell})\""
+        # TODO: Remove cleanup in v1.0.0.
+        # The rest of the config lines installed below are config lines added by
+        # previous installers.
+        "eval \"\$(${BIN_PATH}/bx-shellenv)\""
         "export PATH=${BIN_PATH}:\${PATH}"
         "fpath=(\"${COMPLETIONS_PATH}\" \${fpath}) && autoload -Uz compinit && compinit"
       )
@@ -99,7 +115,9 @@ uninstall() {
 
     fish)
       config_path="${HOME}/.config/fish/config.fish"
-      config_lines+=("fish_add_path ${BIN_PATH}")
+      config_lines+=(
+        "${BIN_PATH}/bx-shellenv fish | source"
+      )
       ;;
 
     *)

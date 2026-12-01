@@ -4,6 +4,8 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
+### Fixed
+- Install `bx` in fish with a fish-native config line, without writing to `fish_user_paths`.
 
 ## [0.20.0] - 2026-11-30
 **Important:** Updating users should edit their shell configuration (`.bashrc`, `.zshrc`, etc.) to use `eval "$(<install-path>/bin/bx-shellenv)"` instead of the previous `export PATH="<install-path>/bin:${PATH}"`.

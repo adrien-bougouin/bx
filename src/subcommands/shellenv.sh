@@ -19,7 +19,7 @@ _bx::shellenv::main() {
 
   local shell
 
-  shell="$(basename "${SHELL:-}")"
+  shell="${1:-$(basename "${SHELL:-}")}"
 
   case "${shell}" in
     sh | dash | bash | zsh)
@@ -35,7 +35,9 @@ _bx::shellenv::main() {
       ;;
 
     fish)
-      printf "%s\n" "fish_add_path \"${__BX_BIN_PATH__}\""
+      if [[ ! :"${PATH}": =~ :"${__BX_BIN_PATH__}": ]]; then
+        printf "%s\n" "export PATH=\"${__BX_BIN_PATH__}:\$PATH\""
+      fi
       ;;
     *)
       return 1
