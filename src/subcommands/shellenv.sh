@@ -37,6 +37,7 @@ _bx::shellenv::main() {
     fish)
       if [[ ! :"${PATH}": =~ :"${__BX_BIN_PATH__}": ]]; then
         printf "%s\n" "export PATH=\"${__BX_BIN_PATH__}:\$PATH\""
+        printf "%s\n" "source \"${__BX_COMPLETIONS_PATH__}/bx.fish\""
       fi
       ;;
     *)

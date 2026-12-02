@@ -86,7 +86,7 @@ Pass arguments to recipes by quoting the recipe name and its arguments.
 bx format 'lint --some-lint-option'
 ```
 
-### Shell completion (Bash/Zsh only)
+### Shell completion
 Press `Tab` after `bx`, or after an already-typed recipe, to complete the next recipe name from the current `Bashfile`, or from the file selected with `-f`.
 
 ### Recipe annotations
