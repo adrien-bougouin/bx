@@ -4,6 +4,8 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
+
+## [0.21.0] - 2026-12-03
 ### Added
 - Recipe completion in Fish shell. Existing users can enable it by switching to `bx-shellenv fish | source` in their `config.fish`.
 - Install the AI agent skill in `~/.agents/skills`, asking for confirmation before installation and removal.
@@ -253,7 +255,8 @@ Initial release.
 - Keep function recipes in the same scope and run subprocess recipes in a fork.
 - Support the `-f`/`--file`/`--bashfile`, `-h`/`--help`, `-l`/`--list`, `-q`/`--quiet`, `-v`/`--version`, and `--` options.
 
-[Unreleased]: https://github.com/adrien-bougouin/bx/compare/v0.20.1...HEAD
+[Unreleased]: https://github.com/adrien-bougouin/bx/compare/v0.21.0...HEAD
+[0.21.0]: https://github.com/adrien-bougouin/bx/compare/v0.20.1...v0.21.0
 [0.20.1]: https://github.com/adrien-bougouin/bx/compare/v0.20.0...v0.20.1
 [0.20.0]: https://github.com/adrien-bougouin/bx/compare/v0.19.0...v0.20.0
 [0.19.0]: https://github.com/adrien-bougouin/bx/compare/v0.18.0...v0.19.0
