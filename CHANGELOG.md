@@ -6,6 +6,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 ## [Unreleased]
 ### Added
 - Recipe completion in Fish shell. Existing users can enable it by switching to `bx-shellenv fish | source` in their `config.fish`.
+- Install the AI agent skill in `~/.agents/skills`, asking for confirmation before installation and removal.
 
 ## [0.20.1] - 2026-12-01
 ### Fixed

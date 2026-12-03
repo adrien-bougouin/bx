@@ -4,9 +4,9 @@ COMPLETIONS_PATH="${COMPLETIONS_PATH:-${ROOT_PATH}/completions}"
 
 install() {
   @help \
-    "Supported shells: sh, dash, bash, zsh, and fish." \
-    "Add ${__BX_CONSTANT_COMMAND_NAME__} binaries to binary path." \
-    "Also install ${__BX_CONSTANT_COMMAND_NAME__} completion for bash, zsh, and fish users."
+    "Add ${__BX_CONSTANT_COMMAND_NAME__} binaries to binary path, install completion, and optionally" \
+    "install AI agent skill." \
+    "Supported shells: sh, dash, bash, zsh, and fish."
 
   if command -v "${__BX_CONSTANT_COMMAND_NAME__}" &>/dev/null; then
     printf "%s\n" "${__BX_CONSTANT_COMMAND_NAME__} is already installed!" >&2
@@ -47,6 +47,13 @@ install() {
     printf "\n%s" "${config_line}" >>"${config_path}"
   fi
 
+  if [[ -d "${HOME}/.agents/skills" && ! -e "${HOME}/.agents/skills/bx" ]]; then
+    if _dist::confirm "Install the ${__BX_CONSTANT_COMMAND_NAME__} AI agent skill in '${HOME}/.agents/skills/bx'?"; then
+      cp -r "${ROOT_PATH}/skills/bx" "${HOME}/.agents/skills/bx"
+      printf "\n"
+    fi
+  fi
+
   cat <<-INFO
 		${__BX_CONSTANT_COMMAND_NAME__} is installed in ${config_path}
 
@@ -58,8 +65,9 @@ install() {
 uninstall() {
   @confirm
   @help \
-    "Supported shells: sh, dash, bash, zsh, and fish." \
-    "Remove ${__BX_CONSTANT_COMMAND_NAME__} binaries from binary path, and ${__BX_CONSTANT_COMMAND_NAME__} completion."
+    "Remove ${__BX_CONSTANT_COMMAND_NAME__} binaries from binary path, uninstall completion, and" \
+    "optionally uninstall AI agent skill." \
+    "Supported shells: sh, dash, bash, zsh, and fish."
 
   if ! command -v "${__BX_CONSTANT_COMMAND_NAME__}" &>/dev/null; then
     printf "%s\n" "${__BX_CONSTANT_COMMAND_NAME__} not installed!" >&2
@@ -137,6 +145,12 @@ uninstall() {
     done
 
     printf "%s\n" "${new_config}" >"${config_path}"
+
+    if [[ -e "${HOME}/.agents/skills/bx" ]]; then
+      if _dist::confirm "Remove the ${__BX_CONSTANT_COMMAND_NAME__} AI agent skill from '${HOME}/.agents/skills/bx'?"; then
+        rm -rf "${HOME}/.agents/skills/bx"
+      fi
+    fi
   else
     {
       cat <<-ERROR
@@ -148,4 +162,27 @@ uninstall() {
 
     return 1
   fi
+}
+
+_dist::confirm() {
+  # The installer is commonly piped (`curl ... | bash`), which leaves stdin
+  # non-interactive even when the user is at a terminal. Fall back to /dev/tty
+  # in that case, and decline rather than block when no terminal is available.
+  if [[ -t 0 ]]; then
+    printf "%s [y/N] " "$1" >&2
+
+    read -s -r -n 1
+
+    printf "\n" >&2
+  elif (: </dev/tty) 2>/dev/null; then
+    printf "%s [y/N] " "$1" >&2
+
+    read -s -r -n 1 </dev/tty
+
+    printf "\n" >&2
+  else
+    return 1
+  fi
+
+  [[ ${REPLY} == [yY] ]] || return 1
 }

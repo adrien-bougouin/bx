@@ -29,6 +29,8 @@ All you need is Bash 3.2 or above.
 curl -fsSL "https://github.com/adrien-bougouin/bx/releases/latest/download/install.sh" | bash
 ```
 
+When `~/.agents/skills` already exists, the installer offers to install the `bx` AI agent skill in `~/.agents/skills/bx`.
+
 <details>
   <summary>Updating</summary>
 
@@ -43,6 +45,8 @@ curl -fsSL "https://github.com/adrien-bougouin/bx/releases/latest/download/insta
   ```bash
   bx-uninstall
   ```
+
+  `bx-uninstall` also offers to remove the `bx` AI agent skill.
 </details>
 
 
