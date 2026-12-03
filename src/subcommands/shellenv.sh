@@ -21,9 +21,9 @@ _bx::shellenv::main() {
 
   shell="${1:-$(basename "${SHELL:-}")}"
 
-  case "${shell}" in
-    sh | dash | bash | zsh)
-      if [[ ! :"${PATH}": =~ :"${__BX_BIN_PATH__}": ]]; then
+  if [[ ! :"${PATH}": =~ :"${__BX_BIN_PATH__}": ]]; then
+    case "${shell}" in
+      sh | dash | bash | zsh)
         printf "%s\n" "export PATH=\"${__BX_BIN_PATH__}:\${PATH}\""
 
         case "${shell}" in
@@ -31,19 +31,14 @@ _bx::shellenv::main() {
             printf "%s\n" "source \"${__BX_COMPLETIONS_PATH__}/bx.${shell}\""
             ;;
         esac
-      fi
-      ;;
+        ;;
 
-    fish)
-      if [[ ! :"${PATH}": =~ :"${__BX_BIN_PATH__}": ]]; then
+      fish)
         printf "%s\n" "export PATH=\"${__BX_BIN_PATH__}:\$PATH\""
         printf "%s\n" "source \"${__BX_COMPLETIONS_PATH__}/bx.fish\""
-      fi
-      ;;
-    *)
-      return 1
-      ;;
-  esac
+        ;;
+    esac
+  fi
 }
 
 _bx::shellenv::main "$@"
