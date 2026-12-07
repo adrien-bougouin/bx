@@ -71,13 +71,14 @@ jobs:
           ./bin/bx features::lint
 
   check-features:
-    name: Check Features
+    name: Check Features (${{ matrix.os }})
 
     strategy:
+      fail-fast: false
       matrix:
         os: ['ubuntu-latest', 'macos-latest']
 
-    runs-on: ${{matrix.os}}
+    runs-on: ${{ matrix.os }}
 
     steps:
       - uses: actions/checkout@v6
@@ -160,24 +161,39 @@ jobs:
           echo "success=true" >> "$GITHUB_OUTPUT"
 
   validate-release:
-    name: Validate Release
+    name: Validate Release (${{ matrix.os }}, ${{ matrix.shell }})
     needs: [ release ]
     if: ${{ needs.release.outputs.released == 'true' }}
+
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: ubuntu-latest
+            shell: bash
+            runner_shell: bash
+          - os: macos-latest
+            shell: bash
+            runner_shell: bash
+          - os: macos-latest
+            shell: zsh
+            runner_shell: "zsh -e -o pipefail {0}"
+
     env:
       REPO_URL: "${{ github.server_url }}/${{ github.repository }}"
-    permissions:
-      contents: write
+      SHELL: "/bin/${{ matrix.shell }}"
 
-    runs-on: ubuntu-latest
+    runs-on: ${{ matrix.os }}
 
     steps:
       - uses: actions/checkout@v6
 
       - name: Check installation
+        shell: ${{ matrix.runner_shell }}
         run: curl -fsSL "${REPO_URL}/releases/latest/download/install.sh" | bash
 
       - name: Check installed version
-        shell: bash
+        shell: ${{ matrix.runner_shell }}
         run: |
           source ./src/constants.sh
 
@@ -190,23 +206,25 @@ jobs:
           fi
 
       - name: Check update
-        shell: bash
+        shell: ${{ matrix.runner_shell }}
         run: |
           source ./src/constants.sh
 
-          export PATH="${HOME}/.local/opt/bx/bin:${PATH}"
+          eval "$(${HOME}/.local/opt/bx/bin/bx-shellenv ${{ matrix.shell }})"
 
           # Simulate older version
-          sed -i "s/\"${__BX_CONSTANT_VERSION__}\"/\"0.0.0\"/" "${HOME}/.local/opt/bx/src/constants.sh"
+          sed -i.bak "s/\"${__BX_CONSTANT_VERSION__}\"/\"0.0.0\"/" "${HOME}/.local/opt/bx/src/constants.sh"
           if ! grep -q '"0.0.0"' "${HOME}/.local/opt/bx/src/constants.sh"; then
             echo "::error::failed to simulate older version"
             exit 1
           fi
 
+          rm -f "${HOME}/.local/opt/bx/src/constants.sh.bak"
+
           bx-update
 
       - name: Check updated version
-        shell: bash
+        shell: ${{ matrix.runner_shell }}
         run: |
           source ./src/constants.sh
 
@@ -219,6 +237,7 @@ jobs:
           fi
 
       - name: Check cleaned update path
+        shell: ${{ matrix.runner_shell }}
         run: |
           if [[ -d ${HOME}/.local/opt/bx.bkp || -d ${HOME}/.local/opt/bx.new ]]; then
             echo "::error::bx-update left the installation path dirty"
@@ -227,20 +246,21 @@ jobs:
           fi
 
       - name: Check up-to-date update
-        shell: bash
+        shell: ${{ matrix.runner_shell }}
         run: |
-          export PATH="${HOME}/.local/opt/bx/bin:${PATH}"
+          eval "$(${HOME}/.local/opt/bx/bin/bx-shellenv ${{ matrix.shell }})"
 
           [[ $(bx-update) == "bx-update: bx is already up to date!" ]]
 
       - name: Check uninstall
-        shell: bash
+        shell: ${{ matrix.runner_shell }}
         run: |
-          export PATH="${HOME}/.local/opt/bx/bin:${PATH}"
+          eval "$(${HOME}/.local/opt/bx/bin/bx-shellenv ${{ matrix.shell }})"
 
           bx-uninstall
 
       - name: Check cleaned uninstall path
+        shell: ${{ matrix.runner_shell }}
         run: |
           if [[ -d ${HOME}/.local/opt/bx ]]; then
             echo "::error::bx-uninstall left the installation path dirty"
@@ -248,15 +268,26 @@ jobs:
             exit 1
           fi
 
+  rollback-release:
+    name: Rollback Release
+    needs: [ validate-release ]
+    if: ${{ always() && (needs.validate-release.result == 'failure' || needs.validate-release.result == 'cancelled') }}
+    permissions:
+      contents: write
+
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v6
+
       - name: Delete invalid release
-        if: ${{ failure() }}
         shell: bash
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           source ./src/constants.sh
 
-          if ! gh release view "v${__BX_CONSTANT_VERSION__}" > /dev/null 2>&1; then
+          if ! gh release view "v${__BX_CONSTANT_VERSION__}" >/dev/null 2>&1; then
             echo "::notice::release v${__BX_CONSTANT_VERSION__} not found, nothing to delete"
             exit 0
           fi
