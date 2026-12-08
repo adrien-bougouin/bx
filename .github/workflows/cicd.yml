@@ -179,21 +179,23 @@ jobs:
             shell: zsh
             runner_shell: "zsh -e -o pipefail {0}"
 
+    runs-on: ${{ matrix.os }}
+
+    defaults:
+      run:
+        shell: ${{ matrix.runner_shell }}
+
     env:
       REPO_URL: "${{ github.server_url }}/${{ github.repository }}"
       SHELL: "/bin/${{ matrix.shell }}"
-
-    runs-on: ${{ matrix.os }}
 
     steps:
       - uses: actions/checkout@v6
 
       - name: Check installation
-        shell: ${{ matrix.runner_shell }}
         run: curl -fsSL "${REPO_URL}/releases/latest/download/install.sh" | bash
 
       - name: Check installed version
-        shell: ${{ matrix.runner_shell }}
         run: |
           source ./src/constants.sh
 
@@ -206,7 +208,6 @@ jobs:
           fi
 
       - name: Check update
-        shell: ${{ matrix.runner_shell }}
         run: |
           source ./src/constants.sh
 
@@ -224,7 +225,6 @@ jobs:
           bx-update
 
       - name: Check updated version
-        shell: ${{ matrix.runner_shell }}
         run: |
           source ./src/constants.sh
 
@@ -237,7 +237,6 @@ jobs:
           fi
 
       - name: Check cleaned update path
-        shell: ${{ matrix.runner_shell }}
         run: |
           if [[ -d ${HOME}/.local/opt/bx.bkp || -d ${HOME}/.local/opt/bx.new ]]; then
             echo "::error::bx-update left the installation path dirty"
@@ -246,21 +245,18 @@ jobs:
           fi
 
       - name: Check up-to-date update
-        shell: ${{ matrix.runner_shell }}
         run: |
           eval "$(${HOME}/.local/opt/bx/bin/bx-shellenv ${{ matrix.shell }})"
 
           [[ $(bx-update) == "bx-update: bx is already up to date!" ]]
 
       - name: Check uninstall
-        shell: ${{ matrix.runner_shell }}
         run: |
           eval "$(${HOME}/.local/opt/bx/bin/bx-shellenv ${{ matrix.shell }})"
 
           bx-uninstall
 
       - name: Check cleaned uninstall path
-        shell: ${{ matrix.runner_shell }}
         run: |
           if [[ -d ${HOME}/.local/opt/bx ]]; then
             echo "::error::bx-uninstall left the installation path dirty"
