@@ -4,6 +4,8 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
+
+## [0.22.0] - 2026-12-10
 ### Added
 - Install with `mise` from a signed `packslip` release, including shell completion, manual pages, and AI agent skills. `mise` installations expose only the `bx` command; use `mise upgrade` and `mise unuse` to manage them.
 
@@ -257,7 +259,8 @@ Initial release.
 - Keep function recipes in the same scope and run subprocess recipes in a fork.
 - Support the `-f`/`--file`/`--bashfile`, `-h`/`--help`, `-l`/`--list`, `-q`/`--quiet`, `-v`/`--version`, and `--` options.
 
-[Unreleased]: https://github.com/adrien-bougouin/bx/compare/v0.21.0...HEAD
+[Unreleased]: https://github.com/adrien-bougouin/bx/compare/v0.22.0...HEAD
+[0.22.0]: https://github.com/adrien-bougouin/bx/compare/v0.21.0...v0.22.0
 [0.21.0]: https://github.com/adrien-bougouin/bx/compare/v0.20.1...v0.21.0
 [0.20.1]: https://github.com/adrien-bougouin/bx/compare/v0.20.0...v0.20.1
 [0.20.0]: https://github.com/adrien-bougouin/bx/compare/v0.19.0...v0.20.0
