@@ -25,30 +25,58 @@ For the design principles and the scope of `bx`, see [VISION.md](VISION.md).
 All you need is Bash 3.2 or above.
 
 ## Installation
+`bx` installs either with `mise` or with the standalone installer.
+Both provide the `bx` command, shell completion, manual pages, and AI agent skills.
+
+### With `mise`
+```bash
+mise use -g packslip:github.com/adrien-bougouin/bx
+```
+
+`mise` provides the `bx` command, its shell completion, and its manual page (`man bx`) whenever `mise` is activated in your shell.
+
+Without shell activation, write the completion file with:
+```bash
+mise completion bash --tool bx --install
+```
+Replace `bash` with `zsh`, or `fish`.
+
+Link the AI agent skill with:
+```bash
+mise skills sync --global
+```
+
+`mise` withholds releases younger than 24 hours by default.
+Name an exact version (`mise use -g packslip:github.com/adrien-bougouin/bx@0.22.0`) to install it immediately.
+
+<details>
+  <summary>Updating and uninstalling</summary>
+
+  ```bash
+  mise upgrade
+  mise unuse -g packslip:github.com/adrien-bougouin/bx
+  mise skills sync --global --prune
+  ```
+</details>
+
+### With the installer
 ```bash
 curl -fsSL "https://github.com/adrien-bougouin/bx/releases/latest/download/install.sh" | bash
 ```
 
+The installer installs in `~/.local/opt/bx` and adds a `bx-shellenv` line to your shell configuration, providing `bx`, shell completion, and manual pages.
+It also provides `bx-update`, `bx-uninstall`, and `bx-shellenv`.
+
 When `~/.agents/skills` already exists, the installer offers to install the `bx` AI agent skill in `~/.agents/skills/bx`.
 
 <details>
-  <summary>Updating</summary>
+  <summary>Updating and uninstalling</summary>
 
   ```bash
   bx-update
-  ```
-</details>
-
-<details>
-  <summary>Uninstalling</summary>
-
-  ```bash
   bx-uninstall
   ```
-
-  `bx-uninstall` also offers to remove the `bx` AI agent skill.
 </details>
-
 
 ## Quick Reference
 ```

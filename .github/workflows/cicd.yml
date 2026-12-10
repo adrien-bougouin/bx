@@ -121,6 +121,8 @@ jobs:
             echo "release-missing=true" >> "$GITHUB_OUTPUT"
           fi
 
+  ##############################################################################
+
   release:
     name: Release
     needs: [ check-style, check-features, check-releasable-state ]
@@ -133,7 +135,8 @@ jobs:
     runs-on: ubuntu-latest
 
     outputs:
-      released: ${{ steps.release-on-github.outputs.success }}
+      success: ${{ steps.release-on-github.outputs.success }}
+      version: ${{ steps.release-on-github.outputs.version }}
 
     steps:
       - uses: actions/checkout@v6
@@ -159,11 +162,49 @@ jobs:
             dist/*
 
           echo "success=true" >> "$GITHUB_OUTPUT"
+          echo "version=${__BX_CONSTANT_VERSION__}" >> "$GITHUB_OUTPUT"
+
+  publish-packslip:
+    name: Publish Packslip Bundle
+    needs: [release]
+    if: ${{ needs.release.outputs.success == 'true' }}
+    permissions:
+      contents: write
+      id-token: write
+      attestations: write
+
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v6
+
+      - name: Verify resources
+        shell: bash
+        run: |
+          test -f completions/bx.bash
+          test -f completions/bx.zsh
+          test -f completions/bx.fish
+          test -f man/man1/bx.1
+          test -f skills/bx/SKILL.md
+
+      - uses: jdx/packslip@512beebdbf8d4ecd2e60b4b4376909abcb49c609 # v1.12.0
+        with:
+          tag: v${{ needs.release.outputs.version }}
+          download: bx_*.tar.gz
+          bin: bx
+          resources: |
+            completion/bash=repo:completions/bx.bash
+            completion/zsh=repo:completions/bx.zsh
+            completion/fish=repo:completions/bx.fish
+            man=repo:man/man1/bx.1
+            skill/bx=repo:skills/bx
+
+  ##############################################################################
 
   validate-release:
     name: Validate Release (${{ matrix.os }}, ${{ matrix.shell }})
-    needs: [ release ]
-    if: ${{ needs.release.outputs.released == 'true' }}
+    needs: [release, publish-packslip]
+    if: ${{ needs.release.outputs.success == 'true' }}
 
     strategy:
       fail-fast: false
@@ -264,10 +305,58 @@ jobs:
             exit 1
           fi
 
+  validate-packslip:
+    name: Validate Packslip (mise-en-place)
+    needs: [release, publish-packslip]
+    if: ${{ needs.release.outputs.success == 'true' }}
+
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: jdx/mise-action@v5
+        with:
+          install: false
+          cache: false
+
+      - name: Check packslip installation
+        shell: bash
+        run: |
+          set -euo pipefail
+
+          version="${{ needs.release.outputs.version }}"
+          tool="packslip:github.com/${GITHUB_REPOSITORY}@${version}"
+
+          mise use -g --minimum-release-age 0s "${tool}"
+          mise exec -- bx --version | grep -F "${version}"
+
+          for cmd in bx-shellenv bx-update bx-uninstall; do
+            if mise exec -- bash -c "command -v ${cmd}" >/dev/null; then
+              echo "::error::mise exposed ${cmd}"
+              exit 1
+            fi
+          done
+
+          [[ "$(mise completion bash --tool bx)" == *"--completion-list"* ]]
+
+          test -f "$(mise where "${tool}")/.mise-packslip/man/man1/bx.1"
+
+          mise skills sync --global
+          test -f "${HOME}/.agents/skills/bx/SKILL.md"
+
+  ##############################################################################
+
   rollback-release:
     name: Rollback Release
-    needs: [ validate-release ]
-    if: ${{ always() && (needs.validate-release.result == 'failure' || needs.validate-release.result == 'cancelled') }}
+    needs: [release, publish-packslip, validate-release, validate-packslip]
+    if: >-
+      ${{ always() &&
+          needs.release.result == 'success' &&
+          (needs.publish-packslip.result == 'failure' ||
+           needs.publish-packslip.result == 'cancelled' ||
+           needs.validate-release.result == 'failure' ||
+           needs.validate-release.result == 'cancelled' ||
+           needs.validate-packslip.result == 'failure' ||
+           needs.validate-packslip.result == 'cancelled') }}
     permissions:
       contents: write
 
