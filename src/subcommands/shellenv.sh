@@ -17,27 +17,26 @@ _bx::shellenv::main() {
 
   ##############################################################################
 
+  case ":${PATH}:" in
+    *":${__BX_BIN_PATH__}:"*) return 0 ;;
+  esac
+
   local shell
 
   shell="${1:-$(basename "${SHELL:-}")}"
 
-  if [[ ! :"${PATH}": =~ :"${__BX_BIN_PATH__}": ]]; then
-    case "${shell}" in
-      sh | dash | bash | zsh)
-        printf "%s\n" "export PATH=\"${__BX_BIN_PATH__}:\${PATH}\""
+  case "${shell}" in
+    sh | dash | bash | zsh | fish) ;;
+    *) return 0 ;;
+  esac
 
-        case "${shell}" in
-          bash | zsh)
-            printf "%s\n" "source \"${__BX_COMPLETIONS_PATH__}/bx.${shell}\""
-            ;;
-        esac
-        ;;
+  local completion_path="${__BX_COMPLETIONS_PATH__}/bx.${shell}"
 
-      fish)
-        printf "%s\n" "export PATH=\"${__BX_BIN_PATH__}:\$PATH\""
-        printf "%s\n" "source \"${__BX_COMPLETIONS_PATH__}/bx.fish\""
-        ;;
-    esac
+  # $PATH (not ${PATH}) keeps this line valid in fish.
+  printf "%s\n" "export PATH=\"${__BX_BIN_PATH__}:\$PATH\""
+
+  if [[ -f ${completion_path} ]]; then
+    printf "%s\n" "source \"${completion_path}\""
   fi
 }
 
