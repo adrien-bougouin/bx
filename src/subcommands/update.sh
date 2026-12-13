@@ -94,6 +94,13 @@ _bx::update::main() {
 
   ##############################################################################
 
+  # Do not update Git checkouts: `-e` matches `.git` whether it is a file or
+  # a directory (worktrees and `--separate-git-dir` clones).
+  if [[ -e "${__BX_PATH__}/.git" ]]; then
+    _bx::update::abort \
+      "Cannot update the Git checkout at '${__BX_PATH__}'! Use \`git pull\` instead!"
+  fi
+
   if [[ ! -f "${__BX_PATH__}/Bashfile" ]]; then
     _bx::update::abort "Cannot confirm the installation of bx at '${__BX_PATH__}'!"
   fi

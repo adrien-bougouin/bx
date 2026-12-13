@@ -25,57 +25,36 @@ For the design principles and the scope of `bx`, see [VISION.md](VISION.md).
 All you need is Bash 3.2 or above.
 
 ## Installation
-`bx` installs either with `mise` or with the standalone installer.
-Both provide the `bx` command, shell completion, manual pages, and AI agent skills.
-
-### With `mise`
-```bash
-mise use -g packslip:github.com/adrien-bougouin/bx
-```
-
-`mise` provides the `bx` command, its shell completion, and its manual page (`man bx`) whenever `mise` is activated in your shell.
-
-Without shell activation, write the completion file with:
-```bash
-mise completion bash --tool bx --install
-```
-Replace `bash` with `zsh`, or `fish`.
-
-Link the AI agent skill with:
-```bash
-mise skills sync --global
-```
-
-`mise` withholds releases younger than 24 hours by default.
-Name an exact version (`mise use -g packslip:github.com/adrien-bougouin/bx@0.22.0`) to install it immediately.
-
-<details>
-  <summary>Updating and uninstalling</summary>
-
-  ```bash
-  mise upgrade
-  mise unuse -g packslip:github.com/adrien-bougouin/bx
-  mise skills sync --global --prune
-  ```
-</details>
-
-### With the installer
+Install the latest release using the standalone installer:
 ```bash
 curl -fsSL "https://github.com/adrien-bougouin/bx/releases/latest/download/install.sh" | bash
 ```
 
-The installer installs in `~/.local/opt/bx` and adds a `bx-shellenv` line to your shell configuration, providing `bx`, shell completion, and manual pages.
-It also provides `bx-update`, `bx-uninstall`, and `bx-shellenv`.
+<details>
+  <summary>Other installation methods</summary>
 
-When `~/.agents/skills` already exists, the installer offers to install the `bx` AI agent skill in `~/.agents/skills/bx`.
+  ### [mise-en-place](https://mise.jdx.dev/)
+  ```bash
+  mise use -g packslip:github.com/adrien-bougouin/bx
+  mise skills sync --global
+  ```
+
+  ### Source (edge)
+  ```bash
+  git clone https://github.com/adrien-bougouin/bx.git
+  cd bx
+  ./bin/bx install
+  ```
+</details>
 
 <details>
   <summary>Updating and uninstalling</summary>
 
-  ```bash
-  bx-update
-  bx-uninstall
-  ```
+  | Method               | Update               | Uninstall               |
+  | -------------------- | -------------------- | ----------------------- |
+  | Standalone installer | `bx-update`          | `bx-uninstall`          |
+  | `mise`               | `mise upgrade`<br>`mise skills sync --global` | `mise unuse -g packslip:github.com/adrien-bougouin/bx`<br>`mise skills sync --global --prune` |
+  | Source (edge)        | `git pull`           | `./bin/bx uninstall`    |
 </details>
 
 ## Quick Reference

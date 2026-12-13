@@ -32,7 +32,15 @@ _bx::uninstall::main() {
     "${__BX_DISPLAY_PREFIX__} Uninstalling bx from '${__BX_PATH__}'..."
 
   (cd "${__BX_PATH__}" && ./bin/bx -q -y uninstall)
-  rm -rf "${__BX_PATH__}"
+
+  # Do not delete Git checkouts: `-e` matches `.git` whether it is a file or
+  # a directory (worktrees and `--separate-git-dir` clones).
+  if [[ -e "${__BX_PATH__}/.git" ]]; then
+    _bx::display::info \
+      "${__BX_DISPLAY_PREFIX__} Git checkout left in place at '${__BX_PATH__}'."
+  else
+    rm -rf "${__BX_PATH__}"
+  fi
 
   _bx::display::info "${__BX_DISPLAY_PREFIX__} Done!"
 }
