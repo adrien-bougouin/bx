@@ -233,6 +233,15 @@ jobs:
     steps:
       - uses: actions/checkout@v6
 
+      # Help reduce update failures from GitHub API rate limiting.
+      - name: Configure curl auth for GitHub API
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          printf 'machine api.github.com login x-access-token password %s\n' "$GITHUB_TOKEN" >> ~/.netrc
+          chmod 600 ~/.netrc
+          printf 'netrc-optional\n' >> ~/.curlrc
+
       - name: Check installation
         run: curl -fsSL "${REPO_URL}/releases/latest/download/install.sh" | bash
 
