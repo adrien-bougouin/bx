@@ -9,7 +9,6 @@ SRC_PATH="${ROOT_PATH}/src"
 # shellcheck disable=SC2207
 SOURCES=(
   $(find "${BIN_PATH}" -name "bx*")
-  $(find "${COMPLETIONS_PATH}" -name "*.bash")
   $(find "${SRC_PATH}" -name "*.sh")
 )
 BASHFILES=("${ROOT_PATH}/Bashfile" "${ROOT_PATH}/dist.bashfile" "${ROOT_PATH}/features/Bashfile")
@@ -46,12 +45,12 @@ format() {
     -i 2 -ci -bn -s -w \
     "${BASHFILES[@]}" \
     "${DIST_SCRIPTS[@]}" \
-    "${COMPLETIONS_PATH}/bx.bash" \
+    "${COMPLETIONS_PATH}/bash/bx" \
     "${SOURCES[@]}"
 
   shfmt \
     -i 2 -ci -bn -s -w -ln=zsh \
-    "${COMPLETIONS_PATH}/bx.zsh"
+    "${COMPLETIONS_PATH}/zsh/_bx"
 }
 
 lint() {
@@ -63,11 +62,11 @@ lint() {
     --shell bash ${args+"${args[@]}"} \
     "${SOURCES[@]}" \
     "${DIST_SCRIPTS[@]}" \
-    "${COMPLETIONS_PATH}/bx.bash" \
+    "${COMPLETIONS_PATH}/bash/bx" \
     "${BASHFILES[@]}"
 
   # shelcheck does not support zsh, but it should be fine for our need.
-  shellcheck --shell bash ${args+"${args[@]}"} "${COMPLETIONS_PATH}/bx.zsh"
+  shellcheck --shell bash ${args+"${args[@]}"} "${COMPLETIONS_PATH}/zsh/_bx"
 }
 
 man::lint() {

@@ -77,55 +77,29 @@ uninstall() {
 
   local shell
   local config_path
-  local config_lines
+  local config_line
 
   shell="$(basename "${SHELL:-}")"
-  config_lines=()
 
   case "${shell}" in
     sh | dash)
       config_path="${HOME}/.profile"
-      config_lines+=(
-        "eval \"\$(${BIN_PATH}/bx-shellenv ${shell})\""
-        # TODO: Remove cleanup in v1.0.0.
-        # The rest of the config lines installed below are config lines added by
-        # previous installers.
-        "eval \"\$(${BIN_PATH}/bx-shellenv)\""
-        "export PATH=${BIN_PATH}:\${PATH}"
-      )
+      config_line="eval \"\$(${BIN_PATH}/bx-shellenv ${shell})\""
       ;;
 
     bash)
       config_path="${HOME}/.${shell}rc"
-      config_lines+=(
-        "eval \"\$(${BIN_PATH}/bx-shellenv ${shell})\""
-        # TODO: Remove cleanup in v1.0.0.
-        # The rest of the config lines installed below are config lines added by
-        # previous installers.
-        "eval \"\$(${BIN_PATH}/bx-shellenv)\""
-        "export PATH=${BIN_PATH}:\${PATH}"
-        "source \"${COMPLETIONS_PATH}/bx.bash\""
-      )
+      config_line="eval \"\$(${BIN_PATH}/bx-shellenv ${shell})\""
       ;;
 
     zsh)
       config_path="${HOME}/.${shell}rc"
-      config_lines+=(
-        "eval \"\$(${BIN_PATH}/bx-shellenv ${shell})\""
-        # TODO: Remove cleanup in v1.0.0.
-        # The rest of the config lines installed below are config lines added by
-        # previous installers.
-        "eval \"\$(${BIN_PATH}/bx-shellenv)\""
-        "export PATH=${BIN_PATH}:\${PATH}"
-        "fpath=(\"${COMPLETIONS_PATH}\" \${fpath}) && autoload -Uz compinit && compinit"
-      )
+      config_line="eval \"\$(${BIN_PATH}/bx-shellenv ${shell})\""
       ;;
 
     fish)
       config_path="${HOME}/.config/fish/config.fish"
-      config_lines+=(
-        "${BIN_PATH}/bx-shellenv fish | source"
-      )
+      config_line="${BIN_PATH}/bx-shellenv fish | source"
       ;;
 
     *)
@@ -137,12 +111,8 @@ uninstall() {
 
   if grep -qsF "${BIN_PATH}" "${config_path}" 2>/dev/null; then
     local new_config
-    local config_line
 
-    new_config=$(cat "${config_path}")
-    for config_line in "${config_lines[@]}"; do
-      new_config=$(grep -vxF -e "${config_line}" <<<"${new_config}" || true)
-    done
+    new_config=$(grep -vxF -e "${config_line}" <<<"$(cat "${config_path}")" || true)
 
     printf "%s\n" "${new_config}" >"${config_path}"
 

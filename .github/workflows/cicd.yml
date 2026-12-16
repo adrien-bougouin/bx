@@ -181,9 +181,9 @@ jobs:
       - name: Verify resources
         shell: bash
         run: |
-          test -f completions/bx.bash
-          test -f completions/bx.zsh
-          test -f completions/bx.fish
+          test -f completions/bash/bx
+          test -f completions/zsh/_bx
+          test -f completions/fish/bx.fish
           test -f man/man1/bx.1
           test -f skills/bx/SKILL.md
 
@@ -193,9 +193,9 @@ jobs:
           download: bx_*.tar.gz
           bin: bx
           resources: |
-            completion/bash=repo:completions/bx.bash
-            completion/zsh=repo:completions/bx.zsh
-            completion/fish=repo:completions/bx.fish
+            completion/bash=repo:completions/bash/bx
+            completion/zsh=repo:completions/zsh/_bx
+            completion/fish=repo:completions/fish/bx.fish
             man=repo:man/man1/bx.1
             skill/bx=repo:skills/bx
 

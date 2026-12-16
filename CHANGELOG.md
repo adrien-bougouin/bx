@@ -4,8 +4,12 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
+### Changed
+- **Breaking:** remove old uninstallation lines
+
 ### Fixed
 - Prevent `bx-uninstall` from deleting a Git clone and `bx-update` from replacing one.
+- Follow each shell's standard completion approach (e.g. `compdef` autoloading for Zsh).
 
 ## [0.22.0] - 2026-12-10
 ### Added
@@ -18,7 +22,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [0.20.1] - 2026-12-01
 ### Fixed
-- Install `bx` in fish with a fish-native config line, without writing to `fish_user_paths`.
+- Install `bx` in Fish with a Fish-native config line, without writing to `fish_user_paths`.
 
 ## [0.20.0] - 2026-11-30
 **Important:** Updating users should edit their shell configuration (`.bashrc`, `.zshrc`, etc.) to use `eval "$(<install-path>/bin/bx-shellenv)"` instead of the previous `export PATH="<install-path>/bin:${PATH}"`.
