@@ -31,7 +31,18 @@ curl -fsSL "https://github.com/adrien-bougouin/bx/releases/latest/download/insta
 ```
 
 <details>
-  <summary>Other installation methods</summary>
+  <summary>Other installation methods(`brew`, `mise`, source)</summary>
+
+  ### [Homebrew](https://brew.sh/)
+  ```bash
+  brew install adrien-bougouin/tap/bx
+  ```
+
+  The installer prints a caveat with the resolved skill path. To let AI agents discover the `bx` skill, symlink it:
+  ```bash
+  mkdir -p ~/.agents/skills
+  ln -s "$(brew --prefix bx)/libexec/skills/bx" ~/.agents/skills/bx
+  ```
 
   ### [mise-en-place](https://mise.jdx.dev/)
   ```bash
@@ -53,6 +64,7 @@ curl -fsSL "https://github.com/adrien-bougouin/bx/releases/latest/download/insta
   | Method               | Update               | Uninstall               |
   | -------------------- | -------------------- | ----------------------- |
   | Standalone installer | `bx-update`          | `bx-uninstall`          |
+  | Homebrew             | `brew upgrade bx`    | `brew uninstall bx`     |
   | `mise`               | `mise upgrade`<br>`mise skills sync --global` | `mise unuse -g packslip:github.com/adrien-bougouin/bx`<br>`mise skills sync --global --prune` |
   | Source (edge)        | `git pull`           | `./bin/bx uninstall`    |
 </details>
