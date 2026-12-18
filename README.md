@@ -31,7 +31,7 @@ curl -fsSL "https://github.com/adrien-bougouin/bx/releases/latest/download/insta
 ```
 
 <details>
-  <summary>Other installation methods(`brew`, `mise`, source)</summary>
+  <summary>Other installation methods(<code>brew</code>, <code>mise</code>, <code>source</code>)</summary>
 
   ### [Homebrew](https://brew.sh/)
   ```bash
