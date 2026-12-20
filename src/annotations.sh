@@ -9,7 +9,7 @@ _bx::annotations::register() {
 }
 
 _bx::annotations::include() {
-  if [[ ${#__BX_ANNOTATIONS__[@]} -eq 0 ]]; then
+  if ((${#__BX_ANNOTATIONS__[@]} == 0)); then
     return "${__BOOL_FALSE__}"
   fi
 

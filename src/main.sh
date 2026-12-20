@@ -70,7 +70,7 @@ _bx::main() {
       "${positional_arguments_ref[@]+"${positional_arguments_ref[@]: -1}"}"
 
     exit 0
-  elif [[ $(_bx::recipe_registry::size) -eq 0 ]]; then
+  elif (($(_bx::recipe_registry::size) == 0)); then
     _bx::abort "No recipes!"
   elif _bx::cli::list_requested; then
     _bx::recipe_registry::print_list
@@ -84,7 +84,7 @@ _bx::main() {
     BASH_XTRACEFD=2
   fi
 
-  if [[ ${#positional_arguments_ref[@]} -eq 0 ]]; then
+  if ((${#positional_arguments_ref[@]} == 0)); then
     local default_recipe
 
     default_recipe="$(_bx::recipe_registry::default)"

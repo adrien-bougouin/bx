@@ -36,7 +36,7 @@ bx::invoke() {
     shift
   fi
 
-  while [[ $# -gt 0 ]]; do
+  while (($# > 0)); do
     _bx::recipe::invoke "$1"
 
     shift

@@ -9,7 +9,7 @@ _bx::recipe::invoke() {
 
   read -r -a invocation_tokens <<<"$1"
 
-  if [[ ${#invocation_tokens[@]} -eq 0 ]]; then
+  if ((${#invocation_tokens[@]} == 0)); then
     _bx::abort "Invalid recipe invocation \`$1\`!"
   fi
 
@@ -74,7 +74,7 @@ _bx::recipe::canonicalize_invocation() {
   # - eval "invocation+=($1)" #=> ('recipe' 'arg 1' 'arg 2')
   eval "invocation+=($1)" 2>/dev/null
 
-  [[ ${#invocation[@]} -gt 0 ]] || return 1
+  ((${#invocation[@]} > 0)) || return 1
 
   canonical_invocation+=("${invocation[0]}")
 

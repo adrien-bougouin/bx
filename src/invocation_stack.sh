@@ -18,7 +18,7 @@ __BX_INVOCATION_STACK__=()
 #   recipe is under invocation.
 ################################################################################
 _bx::invocation_stack::root() {
-  [[ ${#__BX_INVOCATION_STACK__[@]} -gt 0 ]] || return
+  ((${#__BX_INVOCATION_STACK__[@]} > 0)) || return
 
   printf "%s" "${__BX_INVOCATION_STACK__[0]}"
 }
@@ -37,7 +37,7 @@ _bx::invocation_stack::size() {
 }
 
 _bx::invocation_stack::includes() {
-  [[ ${#__BX_INVOCATION_STACK__[@]} -eq 0 ]] && return "${__BOOL_FALSE__}"
+  ((${#__BX_INVOCATION_STACK__[@]} == 0)) && return "${__BOOL_FALSE__}"
 
   local candidate_invocation="$1"
 

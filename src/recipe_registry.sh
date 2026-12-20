@@ -39,7 +39,7 @@ _bx::recipe_registry::size() {
 }
 
 _bx::recipe_registry::print_completion_list() {
-  [[ $(_bx::recipe_registry::size) -eq 0 ]] && return
+  (($(_bx::recipe_registry::size) == 0)) && return
 
   local completion_prefix="${1:-}"
 
@@ -52,7 +52,7 @@ _bx::recipe_registry::print_completion_list() {
 }
 
 _bx::recipe_registry::print_list() {
-  [[ $(_bx::recipe_registry::size) -eq 0 ]] && return
+  (($(_bx::recipe_registry::size) == 0)) && return
 
   local recipe
   for recipe in "${__BX_RECIPES__[@]}"; do
@@ -73,7 +73,7 @@ _bx::recipe_registry::print_list() {
     done < <(_bx::recipe::help "${recipe}")
 
     _bx::display::format "${recipe}{{bold}}${annotations}{{normal}}"
-    if [[ ${#help_lines[@]} -gt 0 ]]; then
+    if ((${#help_lines[@]} > 0)); then
       local first_line="${__BOOL_TRUE__}"
       local padding_reference="${recipe}${annotations} "
       # Assuming a 100-column terminal and at most 70 characters per help line,
@@ -83,7 +83,7 @@ _bx::recipe_registry::print_list() {
 
       for help_line in "${help_lines[@]}"; do
         if [[ ${first_line} == "${__BOOL_TRUE__}" ]] \
-          && [[ ${#padding_reference} -le ${#padding} ]]; then
+          && ((${#padding_reference} <= ${#padding})); then
           local repadding="${padding:${#padding_reference}} "
 
           _bx::display::format "${repadding}{{dim}}# ${help_line}{{normal}}"
@@ -104,7 +104,7 @@ _bx::recipe_registry::print_list() {
 }
 
 _bx::recipe_registry::include() {
-  [[ ${#__BX_RECIPES__[@]} -eq 0 ]] && return "${__BOOL_FALSE__}"
+  ((${#__BX_RECIPES__[@]} == 0)) && return "${__BOOL_FALSE__}"
 
   local candidate="$1"
 

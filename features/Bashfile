@@ -18,7 +18,7 @@ features::doctor() (
     bundle --version \
     || failures=$((failures + 1))
 
-  if [[ ${failures} -gt 0 ]]; then
+  if ((failures > 0)); then
     printf "\n%s\n" "Missing requirements for running the feature checks!"
 
     return 1

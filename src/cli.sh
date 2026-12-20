@@ -105,7 +105,7 @@ _bx::cli::parse_options() {
 
   shift
 
-  while [[ $# -gt 0 && $1 =~ ^- ]]; do
+  while (($# > 0)) && [[ $1 =~ ^- ]]; do
     local option="$1"
 
     case "${option}" in
@@ -126,7 +126,7 @@ _bx::cli::parse_options() {
             bashfile_path="${option#--file=}"
             ;;
           -f | --file | --bashfile)
-            if [[ $# -ge 2 ]]; then
+            if (($# >= 2)); then
               bashfile_path="$2"
               shift
             fi

@@ -36,11 +36,11 @@ _bx::utils::shell::current_options() {
     fi
   done < <(shopt -p)
 
-  if [[ ${#shopts_u[@]} -gt 0 ]]; then
+  if ((${#shopts_u[@]} > 0)); then
     replayable_options+=(";" "builtin shopt -u" "${shopts_u[@]}")
   fi
 
-  if [[ ${#shopts_s[@]} -gt 0 ]]; then
+  if ((${#shopts_s[@]} > 0)); then
     replayable_options+=(";" "builtin shopt -s" "${shopts_s[@]}")
   fi
 

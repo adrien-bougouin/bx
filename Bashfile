@@ -30,7 +30,7 @@ doctor() {
   _doctor::check "ShellCheck" command -v shellcheck || failures=$((failures + 1))
   _doctor::check "mandoc" command -v mandoc || failures=$((failures + 1))
 
-  if [[ ${failures} -gt 0 ]]; then
+  if ((failures > 0)); then
     printf "\n%s\n" "Missing requirements for developing bx!"
 
     return 1

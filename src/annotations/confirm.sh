@@ -5,7 +5,7 @@ __BX_RECIPES_TO_CONFIRM__=()
 _bx::annotations::register "@confirm"
 
 @confirm() {
-  if [[ $(_bx::annotation_parsing_stack::size) -gt 0 ]]; then
+  if (($(_bx::annotation_parsing_stack::size) > 0)); then
     __BX_RECIPES_TO_CONFIRM__+=("$(_bx::annotation_parsing_stack::last)")
   fi
 }
@@ -15,7 +15,7 @@ _bx::recipe::must_confirm() {
 
   local recipe="$1"
 
-  [[ ${#__BX_RECIPES_TO_CONFIRM__[@]} -eq 0 ]] && return "${__BOOL_FALSE__}"
+  ((${#__BX_RECIPES_TO_CONFIRM__[@]} == 0)) && return "${__BOOL_FALSE__}"
 
   local recipe_to_confirm
   for recipe_to_confirm in "${__BX_RECIPES_TO_CONFIRM__[@]}"; do
