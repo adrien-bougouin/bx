@@ -103,7 +103,7 @@ _bx::exit_trap::restore() {
 #   The given status.
 ################################################################################
 _bx::exit_trap::execute() {
-  local status="$1"
+  local -i status=$1
 
   ((status != 0)) || return "${status}"
   (($(_bx::invocation_stack::size) > 0)) || return "${status}"
