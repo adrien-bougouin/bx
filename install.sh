@@ -38,15 +38,15 @@ check_checksum() {
   local filepath="$1"
   local file_sha="$2"
 
-  local shasum_cmd
+  local shasum_cmd=()
 
   if command -v sha256sum &>/dev/null; then
-    shasum_cmd="sha256sum"
+    shasum_cmd=(sha256sum)
   else
-    shasum_cmd="shasum -a 256"
+    shasum_cmd=(shasum -a 256)
   fi
 
-  printf "%s  %s" "${file_sha}" "${filepath}" | ${shasum_cmd} -c - >/dev/null
+  printf "%s  %s" "${file_sha}" "${filepath}" | "${shasum_cmd[@]}" -c - >/dev/null
 }
 
 install_bx() {
