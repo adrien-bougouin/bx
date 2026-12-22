@@ -43,7 +43,7 @@ _bx::main() {
 
   ##############################################################################
 
-  local -a positional_arguments_ref=()
+  local positional_arguments_ref
 
   _bx::cli::parse_options positional_arguments_ref "$@"
 

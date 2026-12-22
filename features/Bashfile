@@ -28,7 +28,7 @@ features::doctor() (
 features::lint() (
   _features::env
 
-  local -a args=("$@")
+  local args=("$@")
 
   set -x
 
@@ -40,8 +40,8 @@ features::check() (
 
   export PATH="${BIN_PATH}:${PATH}"
 
-  local -a args=("$@")
-  local -a skip_args=()
+  local args=("$@")
+  local skip_args=()
 
   if [[ $* != *--tags* ]]; then
     skip_args+=("--tags" "not @skip and not @todo")
