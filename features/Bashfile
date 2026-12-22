@@ -43,7 +43,7 @@ features::check() (
   local args=("$@")
   local skip_args=()
 
-  if [[ ! $* =~ "--tags" ]]; then
+  if [[ $* != *--tags* ]]; then
     skip_args+=("--tags" "not @skip and not @todo")
   fi
 

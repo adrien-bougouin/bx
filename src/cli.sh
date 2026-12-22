@@ -105,7 +105,7 @@ _bx::cli::parse_options() {
 
   shift
 
-  while (($# > 0)) && [[ $1 =~ ^- ]]; do
+  while (($# > 0)) && [[ $1 == -* ]]; do
     local option="$1"
 
     case "${option}" in

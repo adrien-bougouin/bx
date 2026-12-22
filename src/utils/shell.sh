@@ -29,7 +29,7 @@ _bx::utils::shell::current_options() {
   local shopts_u=()
   local shopts_s=()
   while IFS= read -r shopt_cmd; do
-    if [[ ${shopt_cmd} =~ ^shopt\ -u ]]; then
+    if [[ ${shopt_cmd} == 'shopt -u'* ]]; then
       shopts_u+=("${shopt_cmd#shopt -u}")
     else
       shopts_s+=("${shopt_cmd#shopt -s}")
