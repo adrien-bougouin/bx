@@ -62,7 +62,7 @@ _features::doctor::check() {
 
   printf "Looking for %s... " "${description}"
 
-  if "$@" >/dev/null 2>/dev/null; then
+  if "$@" &>/dev/null; then
     printf "Found!\n"
 
     return 0

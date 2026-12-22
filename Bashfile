@@ -143,7 +143,7 @@ clean-dist() {
 }
 
 _checksum() {
-  if command -v sha256sum >/dev/null 2>&1; then
+  if command -v sha256sum &>/dev/null; then
     sha256sum "$@"
   else
     shasum -a 256 "$@"
@@ -156,7 +156,7 @@ _doctor::check() {
 
   printf "Looking for %s... " "${description}"
 
-  if "$@" >/dev/null 2>/dev/null; then
+  if "$@" &>/dev/null; then
     printf "Found!\n"
 
     return 0

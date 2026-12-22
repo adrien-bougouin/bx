@@ -22,7 +22,7 @@ _bx::recipe::invoke() {
   fi
 
   if ! _bx::recipe_registry::include "${recipe}"; then
-    if [[ ${recipe} == _* ]] && declare -F "${recipe}" >/dev/null 2>&1; then
+    if [[ ${recipe} == _* ]] && declare -F "${recipe}" &>/dev/null; then
       _bx::abort "\`${canonical_invocation}\` is a private function, not a recipe!"
     else
       _bx::abort "No recipe \`${canonical_invocation}\`!"

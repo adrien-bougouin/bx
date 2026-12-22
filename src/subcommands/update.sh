@@ -57,7 +57,7 @@ _bx::update::main() {
 
     local shasum_cmd
 
-    if command -v sha256sum >/dev/null 2>&1; then
+    if command -v sha256sum &>/dev/null; then
       shasum_cmd="sha256sum"
     else
       shasum_cmd="shasum -a 256"
