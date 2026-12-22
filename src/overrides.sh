@@ -30,7 +30,7 @@ _bx::overrides::execute_builtin_as_caller() {
 
   local can_exit="${__BOOL_TRUE__}"
   local caller_source="${BASH_SOURCE[2]}"
-  local -i caller_lineno=${BASH_LINENO[1]}
+  local caller_lineno="${BASH_LINENO[1]}"
 
   if [[ $1 == --no-exit ]]; then
     can_exit="${__BOOL_FALSE__}"
@@ -38,7 +38,7 @@ _bx::overrides::execute_builtin_as_caller() {
     shift
   fi
 
-  local -i builtin_status=0
+  local builtin_status=0
   if ! { builtin "$@" 2>/dev/null || { builtin_status="$?" && false; }; }; then
     printf "%s: line %d: %s: invalid usage\n" \
       "${caller_source}" \

@@ -111,7 +111,7 @@ _bx::display::error() {
 #     ++ <message-of-level-2>
 ################################################################################
 _bx::display::trace() {
-  local -i level=$1
+  local level="$1"
   local trace="$2"
 
   local xtrace_prefix="${PS4:-+}"
@@ -119,7 +119,7 @@ _bx::display::trace() {
 
   local xtrace_repeated_character=""
 
-  local -i i=0
+  local i
   for ((i = 0; i < level; i++)); do
     xtrace_repeated_character="${xtrace_repeated_character}${xtrace_repeat_character}"
   done

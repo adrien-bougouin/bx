@@ -25,7 +25,7 @@ trap() {
     _bx::utils::shell::reset_options
   } 2>/dev/null
 
-  local -i trap_status=0
+  local trap_status=0
 
   # Simple non-mutating trap cases.
   if (($# == 0)) || [[ $1 == -l || $1 == -p ]]; then
@@ -36,7 +36,7 @@ trap() {
   fi
 
   local -a trap_arguments=("$@")
-  local -i action_index=0
+  local action_index=0
 
   if [[ ${trap_arguments[0]} == -- ]]; then
     action_index=1

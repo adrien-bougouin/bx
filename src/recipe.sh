@@ -41,7 +41,7 @@ _bx::recipe::invoke() {
     fi
   fi
 
-  local -i invocation_level=0
+  local invocation_level
 
   _bx::invocation_stack::push "${canonical_invocation}"
 
@@ -78,7 +78,7 @@ _bx::recipe::canonicalize_invocation() {
 
   canonical_invocation+=("${invocation[0]}")
 
-  local -i i=0
+  local i
   for ((i = 1; i < ${#invocation[@]}; i++)); do
     local arg
 

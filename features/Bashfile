@@ -8,7 +8,7 @@ features::doctor() (
 
   export RBENV_VERSION
 
-  local -i failures=0
+  local failures=0
 
   _features::doctor::check "Ruby ${RBENV_VERSION}" \
     test "$(ruby -e 'print RUBY_VERSION' 2>/dev/null)" = "${RBENV_VERSION}" \

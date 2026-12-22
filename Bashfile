@@ -20,7 +20,7 @@ source "${ROOT_PATH}/features/Bashfile"
 doctor() {
   @help "Check for requirements to develop bx."
 
-  local -i failures=0
+  local failures=0
 
   _doctor::check "Bash 3.2 or above" \
     /usr/bin/env bash -c '((BASH_VERSINFO[0] > 3 || (BASH_VERSINFO[0] == 3 && BASH_VERSINFO[1] >= 2)))' \
