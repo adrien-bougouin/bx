@@ -54,7 +54,7 @@ format() {
 }
 
 lint() {
-  local args=("--exclude" "SC1090,SC1091,SC2030,SC2031,SC2329" "$@")
+  local -a args=("--exclude" "SC1090,SC1091,SC2030,SC2031,SC2329" "$@")
 
   set -x
 

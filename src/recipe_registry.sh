@@ -57,8 +57,7 @@ _bx::recipe_registry::print_list() {
   local recipe
   for recipe in "${__BX_RECIPES__[@]}"; do
     local annotations=""
-    local help_lines=()
-    local help_line
+    local -a help_lines=()
 
     if [[ ${recipe} == "$(_bx::recipe_registry::default)" ]]; then
       annotations="${annotations} [@default]"
@@ -68,6 +67,7 @@ _bx::recipe_registry::print_list() {
       annotations="${annotations} [@confirm]"
     fi
 
+    local help_line
     while IFS= read -r help_line || [[ -n ${help_line} ]]; do
       help_lines+=("${help_line}")
     done < <(_bx::recipe::help "${recipe}")
@@ -81,6 +81,7 @@ _bx::recipe_registry::print_list() {
       # for the 2-character "# " prefix, the padding is 28 spaces.
       local padding="                            "
 
+      local help_line
       for help_line in "${help_lines[@]}"; do
         if [[ ${first_line} == "${__BOOL_TRUE__}" ]] \
           && ((${#padding_reference} <= ${#padding})); then

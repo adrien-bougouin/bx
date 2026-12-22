@@ -5,7 +5,7 @@ __BX_RECIPE_CANONICAL_QUOTE_ESCAPE__="'\\''"
 readonly __BX_RECIPE_CANONICAL_QUOTE_ESCAPE__
 
 _bx::recipe::invoke() {
-  local invocation_tokens
+  local -a invocation_tokens=()
 
   read -r -a invocation_tokens <<<"$1"
 
@@ -65,8 +65,8 @@ _bx::recipe::invoke() {
 }
 
 _bx::recipe::canonicalize_invocation() {
-  local invocation=()
-  local canonical_invocation=()
+  local -a invocation=()
+  local -a canonical_invocation=()
 
   # Safely inject invocation component into array, preserving quote boundaries.
   # For instance, with invocation `recipe "arg 1" "arg 2"`

@@ -35,7 +35,7 @@ trap() {
     return
   fi
 
-  local trap_arguments=("$@")
+  local -a trap_arguments=("$@")
   local action_index=0
 
   if [[ ${trap_arguments[0]} == -- ]]; then

@@ -19,15 +19,15 @@
 ################################################################################
 _bx::utils::shell::current_options() {
   local options_var="$1"
-  local replayable_options=()
+  local -a replayable_options=()
 
   replayable_options+=("builtin set")
   while IFS= read -r set_cmd; do
     replayable_options+=("${set_cmd#set}")
   done < <(shopt -p -o)
 
-  local shopts_u=()
-  local shopts_s=()
+  local -a shopts_u=()
+  local -a shopts_s=()
   while IFS= read -r shopt_cmd; do
     if [[ ${shopt_cmd} == 'shopt -u'* ]]; then
       shopts_u+=("${shopt_cmd#shopt -u}")
