@@ -18,7 +18,7 @@ __BX_INVOCATION_STACK__=()
 #   recipe is under invocation.
 ################################################################################
 _bx::invocation_stack::root() {
-  ((${#__BX_INVOCATION_STACK__[@]} > 0)) || return
+  _bx::invocation_stack::is_empty && return
 
   printf "%s" "${__BX_INVOCATION_STACK__[0]}"
 }
@@ -36,8 +36,23 @@ _bx::invocation_stack::size() {
   printf "%d" "${#__BX_INVOCATION_STACK__[@]}"
 }
 
+################################################################################
+# Check whether the invocation stack is empty.
+#
+# Globals:
+#   __BX_INVOCATION_STACK__ - Stack where recipes under invocation are stored.
+#
+# Returns:
+#   0 (true) if the stack is empty, 1 (false) otherwise.
+################################################################################
+_bx::invocation_stack::is_empty() {
+  ((${#__BX_INVOCATION_STACK__[@]} == 0)) && return "${__BOOL_TRUE__}"
+
+  return "${__BOOL_FALSE__}"
+}
+
 _bx::invocation_stack::includes() {
-  ((${#__BX_INVOCATION_STACK__[@]} == 0)) && return "${__BOOL_FALSE__}"
+  _bx::invocation_stack::is_empty && return "${__BOOL_FALSE__}"
 
   local candidate_invocation="$1"
 

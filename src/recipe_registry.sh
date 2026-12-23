@@ -34,12 +34,14 @@ _bx::recipe_registry::load() {
   readonly __BX_RECIPES__
 }
 
-_bx::recipe_registry::size() {
-  printf "%d" "${#__BX_RECIPES__[@]}"
+_bx::recipe_registry::is_empty() {
+  ((${#__BX_RECIPES__[@]} == 0)) && return "${__BOOL_TRUE__}"
+
+  return "${__BOOL_FALSE__}"
 }
 
 _bx::recipe_registry::print_completion_list() {
-  (($(_bx::recipe_registry::size) == 0)) && return
+  _bx::recipe_registry::is_empty && return
 
   local completion_prefix="${1:-}"
 
@@ -52,7 +54,7 @@ _bx::recipe_registry::print_completion_list() {
 }
 
 _bx::recipe_registry::print_list() {
-  (($(_bx::recipe_registry::size) == 0)) && return
+  _bx::recipe_registry::is_empty && return
 
   local recipe
   for recipe in "${__BX_RECIPES__[@]}"; do
@@ -104,7 +106,7 @@ _bx::recipe_registry::print_list() {
 }
 
 _bx::recipe_registry::include() {
-  ((${#__BX_RECIPES__[@]} == 0)) && return "${__BOOL_FALSE__}"
+  _bx::recipe_registry::is_empty && return "${__BOOL_FALSE__}"
 
   local candidate="$1"
 

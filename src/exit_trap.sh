@@ -106,7 +106,7 @@ _bx::exit_trap::execute() {
   local status="$1"
 
   ((status != 0)) || return "${status}"
-  (($(_bx::invocation_stack::size) > 0)) || return "${status}"
+  _bx::invocation_stack::is_empty && return "${status}"
 
   local root_recipe
   local status_message

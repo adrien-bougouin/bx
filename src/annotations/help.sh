@@ -6,7 +6,7 @@ __BX_RECIPE_HELPS__=()
 _bx::annotations::register "@help"
 
 @help() {
-  if (($# > 0)) && (($(_bx::annotation_parsing_stack::size) > 0)); then
+  if (($# > 0)) && ! _bx::annotation_parsing_stack::is_empty; then
     __BX_RECIPE_HELPS__+=("$(_bx::annotation_parsing_stack::last)" "$#" "$@")
   fi
 }

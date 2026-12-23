@@ -5,7 +5,7 @@ __BX_RECIPE_DEFAULT__=""
 _bx::annotations::register "@default"
 
 @default() {
-  if (($(_bx::annotation_parsing_stack::size) > 0)); then
+  if ! _bx::annotation_parsing_stack::is_empty; then
     local current_recipe
     local existing_default
 

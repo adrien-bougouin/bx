@@ -70,7 +70,7 @@ _bx::main() {
       "${positional_arguments_ref[@]+"${positional_arguments_ref[@]: -1}"}"
 
     exit 0
-  elif (($(_bx::recipe_registry::size) == 0)); then
+  elif _bx::recipe_registry::is_empty; then
     _bx::abort "No recipes!"
   elif _bx::cli::list_requested; then
     _bx::recipe_registry::print_list

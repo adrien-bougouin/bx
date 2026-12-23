@@ -5,17 +5,19 @@
 __BX_ANNOTATION_PARSING_STACK__=()
 
 ################################################################################
-# Get the number of recipes under annotation parsing.
+# Check whether the annotation parsing stack is empty.
 #
 # Globals:
 #   __BX_ANNOTATION_PARSING_STACK__ - Stack where recipes under annotation
 #                                     parsing are stored.
 #
-# Outputs:
-#   The number of recipes under annotation parsing.
+# Returns:
+#   0 (true) if the stack is empty, 1 (false) otherwise.
 ################################################################################
-_bx::annotation_parsing_stack::size() {
-  printf "%d" "${#__BX_ANNOTATION_PARSING_STACK__[@]}"
+_bx::annotation_parsing_stack::is_empty() {
+  ((${#__BX_ANNOTATION_PARSING_STACK__[@]} == 0)) && return "${__BOOL_TRUE__}"
+
+  return "${__BOOL_FALSE__}"
 }
 
 ################################################################################

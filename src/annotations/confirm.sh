@@ -5,7 +5,7 @@ __BX_RECIPES_TO_CONFIRM__=()
 _bx::annotations::register "@confirm"
 
 @confirm() {
-  if (($(_bx::annotation_parsing_stack::size) > 0)); then
+  if ! _bx::annotation_parsing_stack::is_empty; then
     __BX_RECIPES_TO_CONFIRM__+=("$(_bx::annotation_parsing_stack::last)")
   fi
 }
