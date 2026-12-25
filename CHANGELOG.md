@@ -5,6 +5,9 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+## [0.23.2] - 2026-12-25
+Minor performance improvements.
+
 ## [0.23.1] - 2026-12-18
 ### Added
 - Install with Homebrew: `brew install adrien-bougouin/tap/bx`. Use `brew upgrade bx` and `brew uninstall bx` to manage the installation.
@@ -271,7 +274,8 @@ Initial release.
 - Keep function recipes in the same scope and run subprocess recipes in a fork.
 - Support the `-f`/`--file`/`--bashfile`, `-h`/`--help`, `-l`/`--list`, `-q`/`--quiet`, `-v`/`--version`, and `--` options.
 
-[Unreleased]: https://github.com/adrien-bougouin/bx/compare/v0.23.1...HEAD
+[Unreleased]: https://github.com/adrien-bougouin/bx/compare/v0.23.2...HEAD
+[0.23.2]: https://github.com/adrien-bougouin/bx/compare/v0.23.1...v0.23.2
 [0.23.1]: https://github.com/adrien-bougouin/bx/compare/v0.23.0...v0.23.1
 [0.23.0]: https://github.com/adrien-bougouin/bx/compare/v0.22.0...v0.23.0
 [0.22.0]: https://github.com/adrien-bougouin/bx/compare/v0.21.0...v0.22.0
