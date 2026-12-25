@@ -92,8 +92,10 @@ _bx::cli::request_version() {
 # caller-specified array variable.
 #
 # Arguments:
-#   positional_arguments_var - Name of the array variable to receive positional
-#                              args from.
+#   -o positional_arguments_var - Name of the array variable to receive
+#                                 positional args.
+#   --                          - End of out-param arguments.
+#   ...                         - Remaining CLI arguments to parse.
 #
 # Side effects:
 #   - May update bashfile path via _bx::bashfile::set_path.
@@ -101,9 +103,17 @@ _bx::cli::request_version() {
 #   - May set option flags via _bx::options::{enable,disable}_* helpers.
 ################################################################################
 _bx::cli::parse_options() {
-  local positional_arguments_var="$1"
+  local positional_arguments_var
 
-  shift
+  case "${1:-} ${2:-} ${3:-}" in
+    '-o '?*' --')
+      positional_arguments_var="$2"
+      shift 3
+      ;;
+    *)
+      _bx::abort "internal error: ${FUNCNAME[0]}: expected -o <var> --!"
+      ;;
+  esac
 
   while (($# > 0)) && [[ $1 == -* ]]; do
     local option="$1"

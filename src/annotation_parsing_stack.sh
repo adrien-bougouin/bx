@@ -27,11 +27,26 @@ _bx::annotation_parsing_stack::is_empty() {
 #   __BX_ANNOTATION_PARSING_STACK__ - Stack where recipes under annotation
 #                                     parsing are stored.
 #
+# Arguments:
+#   -o recipe_var - (Optional) Name of the variable to receive the last recipe.
+#
 # Outputs:
-#   The last recipe under annotation parsing.
+#   The last recipe under annotation parsing when `-o` is not used.
+#
+# Side effects:
+#   Assigns the last recipe to the variable named by `recipe_var` when `-o` is
+#   used.
 ################################################################################
 _bx::annotation_parsing_stack::last() {
-  printf "%s" "${__BX_ANNOTATION_PARSING_STACK__[${#__BX_ANNOTATION_PARSING_STACK__[@]} - 1]}"
+  local output_options=()
+
+  case "${1:-} ${2:-}" in
+    '-o '?*) output_options=(-v "$2") ;;
+  esac
+
+  # shellcheck disable=SC2059
+  printf ${output_options[@]+"${output_options[@]}"} "%s" \
+    "${__BX_ANNOTATION_PARSING_STACK__[${#__BX_ANNOTATION_PARSING_STACK__[@]} - 1]}"
 }
 
 ################################################################################

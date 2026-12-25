@@ -43,9 +43,9 @@ _bx::main() {
 
   ##############################################################################
 
-  local positional_arguments_ref
+  local positional_arguments
 
-  _bx::cli::parse_options positional_arguments_ref "$@"
+  _bx::cli::parse_options -o positional_arguments -- "$@"
 
   if _bx::cli::version_requested; then
     _bx::display::info \
@@ -67,7 +67,7 @@ _bx::main() {
     # For shell completion, request candidate recipes for last positional
     # argument.
     _bx::recipe_registry::print_completion_list \
-      "${positional_arguments_ref[@]+"${positional_arguments_ref[@]: -1}"}"
+      "${positional_arguments[@]+"${positional_arguments[@]: -1}"}"
 
     exit 0
   elif _bx::recipe_registry::is_empty; then
@@ -84,10 +84,10 @@ _bx::main() {
     BASH_XTRACEFD=2
   fi
 
-  if ((${#positional_arguments_ref[@]} == 0)); then
+  if ((${#positional_arguments[@]} == 0)); then
     local default_recipe
 
-    default_recipe="$(_bx::recipe_registry::default)"
+    _bx::recipe_registry::default -o default_recipe
 
     if [[ -n ${default_recipe} ]]; then
       bx::invoke "${default_recipe}"
@@ -98,7 +98,7 @@ _bx::main() {
     fi
   fi
 
-  bx::invoke ${positional_arguments_ref+"${positional_arguments_ref[@]}"}
+  bx::invoke ${positional_arguments+"${positional_arguments[@]}"}
 }
 
 _bx::main "$@"

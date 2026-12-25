@@ -7,7 +7,11 @@ _bx::annotations::register "@help"
 
 @help() {
   if (($# > 0)) && ! _bx::annotation_parsing_stack::is_empty; then
-    __BX_RECIPE_HELPS__+=("$(_bx::annotation_parsing_stack::last)" "$#" "$@")
+    local recipe
+
+    _bx::annotation_parsing_stack::last -o recipe
+
+    __BX_RECIPE_HELPS__+=("${recipe}" "$#" "$@")
   fi
 }
 

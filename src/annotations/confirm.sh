@@ -6,7 +6,11 @@ _bx::annotations::register "@confirm"
 
 @confirm() {
   if ! _bx::annotation_parsing_stack::is_empty; then
-    __BX_RECIPES_TO_CONFIRM__+=("$(_bx::annotation_parsing_stack::last)")
+    local recipe
+
+    _bx::annotation_parsing_stack::last -o recipe
+
+    __BX_RECIPES_TO_CONFIRM__+=("${recipe}")
   fi
 }
 

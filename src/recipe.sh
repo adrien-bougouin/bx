@@ -17,7 +17,7 @@ _bx::recipe::invoke() {
   local invocation="$1"
   local canonical_invocation
 
-  if ! canonical_invocation="$(_bx::recipe::canonicalize_invocation "$1")"; then
+  if ! _bx::recipe::canonicalize_invocation -o canonical_invocation "$1"; then
     _bx::abort "Invalid recipe invocation \`$1\`!"
   fi
 
@@ -45,7 +45,7 @@ _bx::recipe::invoke() {
 
   _bx::invocation_stack::push "${canonical_invocation}"
 
-  invocation_level="$(_bx::invocation_stack::size)"
+  _bx::invocation_stack::size -o invocation_level
 
   if _bx::options::recipe_trace_enabled; then
     _bx::display::trace "${invocation_level}" "{{bold}}${canonical_invocation}{{normal}} {"
@@ -64,9 +64,34 @@ _bx::recipe::invoke() {
   _bx::invocation_stack::pop
 }
 
+################################################################################
+# Canonicalize a recipe invocation string.
+#
+# Arguments:
+#   -o invocation_var - Name of the variable to receive the canonical
+#                       invocation.
+#   invocation        - The invocation string to canonicalize.
+#
+# Side effects:
+#   Assigns the canonical invocation to the variable named by `invocation_var`.
+#
+# Returns:
+#   0 on success, 1 when the invocation is invalid.
+################################################################################
 _bx::recipe::canonicalize_invocation() {
+  local output_var=""
   local invocation=()
-  local canonical_invocation=()
+  local canonical_parts=()
+
+  case "${1:-} ${2:-}" in
+    '-o '?*)
+      output_var="$2"
+      shift 2
+      ;;
+    *)
+      _bx::abort "internal error: ${FUNCNAME[0]}: expected -o <var>!"
+      ;;
+  esac
 
   # Safely inject invocation component into array, preserving quote boundaries.
   # For instance, with invocation `recipe "arg 1" "arg 2"`
@@ -76,7 +101,7 @@ _bx::recipe::canonicalize_invocation() {
 
   ((${#invocation[@]} > 0)) || return 1
 
-  canonical_invocation+=("${invocation[0]}")
+  canonical_parts+=("${invocation[0]}")
 
   local i
   for ((i = 1; i < ${#invocation[@]}; i++)); do
@@ -92,8 +117,8 @@ _bx::recipe::canonicalize_invocation() {
     arg="${arg//\\\'/${__BX_RECIPE_CANONICAL_QUOTE_ESCAPE__}}"
     arg="${arg//\\ / }"
 
-    canonical_invocation+=("${arg}")
+    canonical_parts+=("${arg}")
   done
 
-  printf "%s" "${canonical_invocation[*]}"
+  printf -v "${output_var}" "%s" "${canonical_parts[*]}"
 }

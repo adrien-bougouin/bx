@@ -13,14 +13,32 @@ __BX_INVOCATION_STACK__=()
 # Globals:
 #   __BX_INVOCATION_STACK__ - Stack where recipes under invocation are stored.
 #
+# Arguments:
+#   -o invocation_var - (Optional) Name of the variable to receive the root
+#                       recipe invocation.
+#
 # Outputs:
-#   The root recipe invocation, including its arguments, or nothing when no
-#   recipe is under invocation.
+#   The root recipe invocation, or an empty string when no recipe is under
+#   invocation, when `-o` is not used.
+#
+# Side effects:
+#   Assigns the root recipe invocation to the variable named by
+#   `invocation_var` when `-o` is used.
 ################################################################################
 _bx::invocation_stack::root() {
-  _bx::invocation_stack::is_empty && return
+  local root_invocation=""
+  local output_options=()
 
-  printf "%s" "${__BX_INVOCATION_STACK__[0]}"
+  if ! _bx::invocation_stack::is_empty; then
+    root_invocation="${__BX_INVOCATION_STACK__[0]}"
+  fi
+
+  case "${1:-} ${2:-}" in
+    '-o '?*) output_options=(-v "$2") ;;
+  esac
+
+  # shellcheck disable=SC2059
+  printf ${output_options[@]+"${output_options[@]}"} "%s" "${root_invocation}"
 }
 
 ################################################################################
@@ -29,11 +47,26 @@ _bx::invocation_stack::root() {
 # Globals:
 #   __BX_INVOCATION_STACK__ - Stack where recipes under invocation are stored.
 #
+# Arguments:
+#   -o size_var - (Optional) Name of the variable to receive the number of
+#                 recipes.
+#
 # Outputs:
-#   The number of recipes under invocation.
+#   The number of recipes under invocation when `-o` is not used.
+#
+# Side effects:
+#   Assigns the number of recipes to the variable named by `size_var` when `-o`
+#   is used.
 ################################################################################
 _bx::invocation_stack::size() {
-  printf "%d" "${#__BX_INVOCATION_STACK__[@]}"
+  local output_options=()
+
+  case "${1:-} ${2:-}" in
+    '-o '?*) output_options=(-v "$2") ;;
+  esac
+
+  # shellcheck disable=SC2059
+  printf ${output_options[@]+"${output_options[@]}"} "%d" "${#__BX_INVOCATION_STACK__[@]}"
 }
 
 ################################################################################

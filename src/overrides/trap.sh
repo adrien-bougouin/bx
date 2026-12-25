@@ -19,9 +19,9 @@ _bx::recipe_registry::register_ignore_patterns "^trap$"
 ################################################################################
 trap() {
   {
-    local options_ref
+    local options
 
-    _bx::utils::shell::current_options options_ref
+    _bx::utils::shell::current_options -o options
     _bx::utils::shell::reset_options
   } 2>/dev/null
 
@@ -30,7 +30,7 @@ trap() {
   # Simple non-mutating trap cases.
   if (($# == 0)) || [[ $1 == -l || $1 == -p ]]; then
     _bx::overrides::execute_builtin_as_caller trap "$@"
-    _bx::utils::shell::restore_options "${options_ref}"
+    _bx::utils::shell::restore_options "${options}"
 
     return
   fi
@@ -80,5 +80,5 @@ trap() {
     exit "${trap_status}"
   fi
 
-  _bx::utils::shell::restore_options "${options_ref}"
+  _bx::utils::shell::restore_options "${options}"
 }

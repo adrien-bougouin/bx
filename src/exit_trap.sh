@@ -111,7 +111,8 @@ _bx::exit_trap::execute() {
   local root_recipe
   local status_message
 
-  root_recipe="$(_bx::invocation_stack::root)"
+  _bx::invocation_stack::root -o root_recipe
+
   status_message="Recipe \`${root_recipe}\` exited with status ${status}!"
 
   _bx::display::error \

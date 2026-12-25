@@ -4,12 +4,38 @@ __BX_BASHFILE_LOADED__="${__BOOL_FALSE__}"
 
 __BX_BASHFILE_PATH__=
 
+################################################################################
+# Get the loaded Bashfile path.
+#
+# Globals:
+#   __BX_BASHFILE_LOADED__ - Whether a Bashfile was loaded.
+#   __BX_BASHFILE_PATH__   - Loaded Bashfile path.
+#
+# Arguments:
+#   -o path_var - (Optional) Name of the variable to receive the path.
+#
+# Outputs:
+#   The loaded Bashfile path, or an empty string when no Bashfile was loaded,
+#   when `-o` is not used.
+#
+# Side effects:
+#   Assigns the loaded Bashfile path to the variable named by `path_var` when
+#   `-o` is used.
+################################################################################
 _bx::bashfile::loaded_path() {
-  if [[ ${__BX_BASHFILE_LOADED__} == "${__BOOL_FALSE__}" ]]; then
-    return
+  local loaded_bashfile_path=""
+  local output_options=()
+
+  if [[ ${__BX_BASHFILE_LOADED__} != "${__BOOL_FALSE__}" ]]; then
+    loaded_bashfile_path="${__BX_BASHFILE_PATH__}"
   fi
 
-  printf "%s" "${__BX_BASHFILE_PATH__}"
+  case "${1:-} ${2:-}" in
+    '-o '?*) output_options=(-v "$2") ;;
+  esac
+
+  # shellcheck disable=SC2059
+  printf ${output_options[@]+"${output_options[@]}"} "%s" "${loaded_bashfile_path}"
 }
 
 _bx::bashfile::set_path() {

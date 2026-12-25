@@ -7,18 +7,40 @@ _bx::recipe_registry::register_ignore_patterns() {
   __BX_RECIPE_IGNORE_PATTERNS__+=("$@")
 }
 
+################################################################################
+# Get the full ignore pattern used to filter non-recipe functions.
+#
+# Globals:
+#   __BX_RECIPE_IGNORE_PATTERNS__ - Ignore patterns.
+#
+# Arguments:
+#   -o pattern_var - (Optional) Name of the variable to receive the pattern.
+#
+# Outputs:
+#   The full ignore pattern when `-o` is not used.
+#
+# Side effects:
+#   Assigns the full ignore pattern to the variable named by `pattern_var` when
+#   `-o` is used.
+################################################################################
 _bx::recipe_registry::full_ignore_pattern() {
   local patterns_join
+  local output_options=()
 
   printf -v patterns_join "%s|" "${__BX_RECIPE_IGNORE_PATTERNS__[@]}"
 
-  printf "(%s)" "${patterns_join%|}"
+  case "${1:-} ${2:-}" in
+    '-o '?*) output_options=(-v "$2") ;;
+  esac
+
+  # shellcheck disable=SC2059
+  printf ${output_options[@]+"${output_options[@]}"} "(%s)" "${patterns_join%|}"
 }
 
 _bx::recipe_registry::load() {
   local ignore_pattern
 
-  ignore_pattern="$(_bx::recipe_registry::full_ignore_pattern)"
+  _bx::recipe_registry::full_ignore_pattern -o ignore_pattern
 
   while IFS='' read -r recipe_definition; do
     local recipe="${recipe_definition#"declare -f "}"
@@ -56,13 +78,19 @@ _bx::recipe_registry::print_completion_list() {
 _bx::recipe_registry::print_list() {
   _bx::recipe_registry::is_empty && return
 
+  local default_recipe
+  local loaded_path
   local recipe
+
+  _bx::recipe_registry::default -o default_recipe
+  _bx::bashfile::loaded_path -o loaded_path
+
   for recipe in "${__BX_RECIPES__[@]}"; do
     local annotations=""
     local help_lines=()
     local help_line
 
-    if [[ ${recipe} == "$(_bx::recipe_registry::default)" ]]; then
+    if [[ ${recipe} == "${default_recipe}" ]]; then
       annotations="${annotations} [@default]"
     fi
 
@@ -102,7 +130,7 @@ _bx::recipe_registry::print_list() {
   done
 
   printf "\n"
-  _bx::display::info "Sourced from $(_bx::bashfile::loaded_path)"
+  _bx::display::info "Sourced from ${loaded_path}"
 }
 
 _bx::recipe_registry::include() {

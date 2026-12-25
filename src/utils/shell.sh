@@ -12,13 +12,17 @@
 # current shell's `errexit` state.
 #
 # Arguments:
-#   options_var - Name of the variable to receive the replayable commands.
+#   -o options_var - (Optional) Name of the variable to receive the replayable
+#                    commands.
+#
+# Outputs:
+#   The replayable commands when `-o` is not used.
 #
 # Side effects:
-#   Assigns the captured commands to the variable named by `options_var`.
+#   Assigns the captured commands to the variable named by `options_var` when
+#   `-o` is used.
 ################################################################################
 _bx::utils::shell::current_options() {
-  local options_var="$1"
   local replayable_options=()
 
   replayable_options+=("builtin set")
@@ -44,12 +48,19 @@ _bx::utils::shell::current_options() {
     replayable_options+=(";" "builtin shopt -s" "${shopts_s[@]}")
   fi
 
-  printf -v "${options_var}" "%s" "${replayable_options[*]}"
+  local output_options=()
+
+  case "${1:-} ${2:-}" in
+    '-o '?*) output_options=(-v "$2") ;;
+  esac
+
+  # shellcheck disable=SC2059
+  printf ${output_options[@]+"${output_options[@]}"} "%s" "${replayable_options[*]}"
 }
 
 __BX_ORIGINAL_SHOPTS__=""
 
-_bx::utils::shell::current_options __BX_ORIGINAL_SHOPTS__
+_bx::utils::shell::current_options -o __BX_ORIGINAL_SHOPTS__
 
 readonly __BX_ORIGINAL_SHOPTS__
 
