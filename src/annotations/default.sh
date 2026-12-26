@@ -1,9 +1,21 @@
 #!/usr/bin/env bash
+#
+# Annotation for designating the default recipe.
 
 __BX_RECIPE_DEFAULT__=""
 
 _bx::annotations::register "@default"
 
+################################################################################
+# Register the recipe currently being parsed as the default recipe. Aborts when
+# a default recipe has already been registered. Does nothing when called outside
+# of annotation parsing.
+#
+# Globals:
+#   __BX_ANNOTATION_PARSING_STACK__ - Stack where recipes under annotation
+#                                     parsing are stored.
+#   __BX_RECIPE_DEFAULT__           - Name of the default recipe.
+################################################################################
 @default() {
   if ! _bx::annotation_parsing_stack::is_empty; then
     local current_recipe

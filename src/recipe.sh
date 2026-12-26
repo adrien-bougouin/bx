@@ -1,9 +1,28 @@
 #!/usr/bin/env bash
+#
+# Recipe invocation and canonicalization.
 
 __BX_RECIPE_CANONICAL_QUOTE_ESCAPE__="'\\''"
 
 readonly __BX_RECIPE_CANONICAL_QUOTE_ESCAPE__
 
+################################################################################
+# Validate and invoke a recipe, tracing its entry and exit and resetting shell
+# options afterward. Skips re-invocation of an invocation already on the stack
+# to prevent circular calls. Aborts on invalid, unknown, or private recipes, or
+# when confirmation is declined.
+#
+# Globals:
+#   __BX_CONSTANT_COMMAND_NAME__ - Command name displayed in the warning.
+#
+# Arguments:
+#   invocation - The recipe invocation string, including arguments.
+#
+# Outputs:
+#   Writes recipe-level traces to stderr when recipe tracing is enabled, a
+#   warning when a re-invocation is skipped, and a confirmation prompt when
+#   required.
+################################################################################
 _bx::recipe::invoke() {
   local invocation_tokens
 

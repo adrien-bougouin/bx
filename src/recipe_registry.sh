@@ -1,8 +1,19 @@
 #!/usr/bin/env bash
+#
+# Registry of discoverable recipes declared in the Bashfile.
 
 __BX_RECIPE_IGNORE_PATTERNS__=("^_" "^_?bx::" "^_?bx$")
 __BX_RECIPES__=()
 
+################################################################################
+# Add patterns for function names to exclude from the recipe registry.
+#
+# Globals:
+#   __BX_RECIPE_IGNORE_PATTERNS__ - Ignore patterns.
+#
+# Arguments:
+#   ... - Regular expressions matching function names to ignore.
+################################################################################
 _bx::recipe_registry::register_ignore_patterns() {
   __BX_RECIPE_IGNORE_PATTERNS__+=("$@")
 }
@@ -33,6 +44,14 @@ _bx::recipe_registry::full_ignore_pattern() {
   printf ${output_options[@]+"${output_options[@]}"} "(%s)" "${patterns_join%|}"
 }
 
+################################################################################
+# Populate the recipe registry from declared Bash functions, excluding ignored
+# functions and annotations, and load annotations for each registered recipe.
+#
+# Globals:
+#   __BX_RECIPE_IGNORE_PATTERNS__ - Ignore patterns.
+#   __BX_RECIPES__                - Registered recipe names, made readonly.
+################################################################################
 _bx::recipe_registry::load() {
   local ignore_pattern
 
@@ -52,12 +71,34 @@ _bx::recipe_registry::load() {
   readonly __BX_RECIPES__
 }
 
+################################################################################
+# Check whether the recipe registry is empty.
+#
+# Globals:
+#   __BX_RECIPES__ - Registered recipe names.
+#
+# Returns:
+#   0 (true) if no recipes are registered, 1 (false) otherwise.
+################################################################################
 _bx::recipe_registry::is_empty() {
   ((${#__BX_RECIPES__[@]} == 0)) && return "${__BOOL_TRUE__}"
 
   return "${__BOOL_FALSE__}"
 }
 
+################################################################################
+# Print registered recipe names matching a completion prefix.
+#
+# Globals:
+#   __BX_RECIPES__ - Registered recipe names.
+#
+# Arguments:
+#   completion_prefix - (Optional) Prefix used to filter recipe names.
+#
+# Outputs:
+#   Writes matching recipe names to stdout, one per line, or nothing when no
+#   recipes are registered.
+################################################################################
 _bx::recipe_registry::print_completion_list() {
   _bx::recipe_registry::is_empty && return
 
@@ -71,6 +112,17 @@ _bx::recipe_registry::print_completion_list() {
   done
 }
 
+################################################################################
+# Print registered recipes with their annotations and `@help` descriptions,
+# followed by the loaded Bashfile path.
+#
+# Globals:
+#   __BX_RECIPES__ - Registered recipe names.
+#
+# Outputs:
+#   Writes the formatted recipe list and the sourced Bashfile path to stdout,
+#   or nothing when no recipes are registered.
+################################################################################
 _bx::recipe_registry::print_list() {
   _bx::recipe_registry::is_empty && return
 
@@ -129,6 +181,18 @@ _bx::recipe_registry::print_list() {
   _bx::display::info "Sourced from ${loaded_path}"
 }
 
+################################################################################
+# Check whether a recipe name is registered.
+#
+# Globals:
+#   __BX_RECIPES__ - Registered recipe names.
+#
+# Arguments:
+#   candidate - The recipe name to look for.
+#
+# Returns:
+#   0 (true) if the recipe is registered, 1 (false) otherwise.
+################################################################################
 _bx::recipe_registry::include() {
   _bx::recipe_registry::is_empty && return "${__BOOL_FALSE__}"
 

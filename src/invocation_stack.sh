@@ -76,6 +76,18 @@ _bx::invocation_stack::is_empty() {
   return "${__BOOL_FALSE__}"
 }
 
+################################################################################
+# Check whether a recipe invocation is already on the invocation stack.
+#
+# Globals:
+#   __BX_INVOCATION_STACK__ - Stack where recipes under invocation are stored.
+#
+# Arguments:
+#   candidate_invocation - The recipe invocation string to look for.
+#
+# Returns:
+#   0 (true) if the stack contains the invocation, 1 (false) otherwise.
+################################################################################
 _bx::invocation_stack::includes() {
   _bx::invocation_stack::is_empty && return "${__BOOL_FALSE__}"
 

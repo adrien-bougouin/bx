@@ -1,4 +1,6 @@
 #!/usr/bin/env bash
+#
+# Bashfile path resolution and loading.
 
 __BX_BASHFILE_LOADED__="${__BOOL_FALSE__}"
 
@@ -34,6 +36,16 @@ _bx::bashfile::loaded_path() {
   printf ${output_options[@]+"${output_options[@]}"} "%s" "${loaded_bashfile_path}"
 }
 
+################################################################################
+# Set the path to the Bashfile, resolving it to an absolute path when possible.
+# Aborts when a Bashfile path has already been set.
+#
+# Globals:
+#   __BX_BASHFILE_PATH__ - Path to the Bashfile.
+#
+# Arguments:
+#   input_bashfile - Path to the Bashfile to use.
+################################################################################
 _bx::bashfile::set_path() {
   if [[ -n ${__BX_BASHFILE_PATH__} ]]; then
     _bx::abort "Too many Bashfiles!"
@@ -49,6 +61,16 @@ _bx::bashfile::set_path() {
   fi
 }
 
+################################################################################
+# Locate and source the Bashfile. When no path was set explicitly, search upward
+# from the working directory for a `Bashfile`. Aborts when an explicit path does
+# not exist or no Bashfile is found.
+#
+# Globals:
+#   __BX_WORKING_DIRECTORY__ - Directory where bx was invoked.
+#   __BX_BASHFILE_PATH__     - Path to the Bashfile, set and made readonly.
+#   __BX_BASHFILE_LOADED__   - Whether the Bashfile was loaded, made readonly.
+################################################################################
 _bx::bashfile::load() {
   if [[ -z ${__BX_BASHFILE_PATH__} ]]; then
     local lookup_path="${__BX_WORKING_DIRECTORY__}"
