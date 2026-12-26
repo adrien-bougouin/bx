@@ -32,10 +32,6 @@ _bx::annotation_parsing_stack::is_empty() {
 #
 # Outputs:
 #   The last recipe under annotation parsing when `-o` is not used.
-#
-# Side effects:
-#   Assigns the last recipe to the variable named by `recipe_var` when `-o` is
-#   used.
 ################################################################################
 _bx::annotation_parsing_stack::last() {
   local output_options=()

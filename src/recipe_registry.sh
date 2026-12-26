@@ -18,10 +18,6 @@ _bx::recipe_registry::register_ignore_patterns() {
 #
 # Outputs:
 #   The full ignore pattern when `-o` is not used.
-#
-# Side effects:
-#   Assigns the full ignore pattern to the variable named by `pattern_var` when
-#   `-o` is used.
 ################################################################################
 _bx::recipe_registry::full_ignore_pattern() {
   local patterns_join

@@ -20,10 +20,6 @@ __BX_INVOCATION_STACK__=()
 # Outputs:
 #   The root recipe invocation, or an empty string when no recipe is under
 #   invocation, when `-o` is not used.
-#
-# Side effects:
-#   Assigns the root recipe invocation to the variable named by
-#   `invocation_var` when `-o` is used.
 ################################################################################
 _bx::invocation_stack::root() {
   local root_invocation=""
@@ -53,10 +49,6 @@ _bx::invocation_stack::root() {
 #
 # Outputs:
 #   The number of recipes under invocation when `-o` is not used.
-#
-# Side effects:
-#   Assigns the number of recipes to the variable named by `size_var` when `-o`
-#   is used.
 ################################################################################
 _bx::invocation_stack::size() {
   local output_options=()

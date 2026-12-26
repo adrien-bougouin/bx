@@ -6,16 +6,10 @@ _bx::recipe_registry::register_ignore_patterns "^trap$"
 
 ################################################################################
 # Override the `trap` builtin to install user-defined EXIT trap while preserving
-# bx's own EXIT trap.
+# bx's own EXIT trap, reporting invalid arguments relative to the caller.
 #
 # Arguments:
 #   - The arguments to pass to the `trap` builtin.
-#
-# Side effects:
-#   - Disables xtrace while the real builtin executes, to not expose bx
-#     internals.
-#   - Reinstall bx's own EXIT trap together with the user-defined EXIT trap.
-#   - Reports invalid arguments relative to the caller.
 ################################################################################
 trap() {
   {

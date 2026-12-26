@@ -19,9 +19,6 @@ _bx::cli::completion_requested() {
 
 ################################################################################
 # Mark shell completion as requested.
-#
-# Side effects:
-#   Sets __BX_CLI_COMPLETION_REQUESTED__ to true.
 ################################################################################
 _bx::cli::request_completion() {
   __BX_CLI_COMPLETION_REQUESTED__="${__BOOL_TRUE__}"
@@ -39,9 +36,6 @@ _bx::cli::help_requested() {
 
 ################################################################################
 # Mark help as requested.
-#
-# Side effects:
-#   Sets __BX_CLI_HELP_REQUESTED__ to true.
 ################################################################################
 _bx::cli::request_help() {
   __BX_CLI_HELP_REQUESTED__="${__BOOL_TRUE__}"
@@ -59,9 +53,6 @@ _bx::cli::list_requested() {
 
 ################################################################################
 # Mark listing recipes as requested.
-#
-# Side effects:
-#   Sets __BX_CLI_LIST_REQUESTED__ to true.
 ################################################################################
 _bx::cli::request_list() {
   __BX_CLI_LIST_REQUESTED__="${__BOOL_TRUE__}"
@@ -79,9 +70,6 @@ _bx::cli::version_requested() {
 
 ################################################################################
 # Mark the version as requested.
-#
-# Side effects:
-#   Sets __BX_CLI_VERSION_REQUESTED__ to true.
 ################################################################################
 _bx::cli::request_version() {
   __BX_CLI_VERSION_REQUESTED__="${__BOOL_TRUE__}"
@@ -89,18 +77,14 @@ _bx::cli::request_version() {
 
 ################################################################################
 # Parse CLI flags and options, capturing remaining positional arguments into a
-# caller-specified array variable.
+# caller-specified array variable. Flags may also set the bashfile path, CLI
+# request flags and runtime options.
 #
 # Arguments:
 #   -o positional_arguments_var - Name of the array variable to receive
 #                                 positional args.
 #   --                          - End of out-param arguments.
 #   ...                         - Remaining CLI arguments to parse.
-#
-# Side effects:
-#   - May update bashfile path via _bx::bashfile::set_path.
-#   - May set CLI requests via _bx::cli::request_* helpers.
-#   - May set option flags via _bx::options::{enable,disable}_* helpers.
 ################################################################################
 _bx::cli::parse_options() {
   local positional_arguments_var

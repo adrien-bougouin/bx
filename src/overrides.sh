@@ -7,21 +7,14 @@ __BX_OVERRIDES_PATH__="${__BX_SRC_PATH__}/overrides"
 readonly __BX_OVERRIDES_PATH__
 
 ################################################################################
-# Execute a builtin on behalf of an override, reporting failures relative to
-# the caller's source location.
-#
-# Can only be called directly from a function declared under
-# `__BX_OVERRIDES_PATH__`.
+# Execute a builtin on behalf of an override, suppressing its stderr and
+# reporting failures relative to the caller's source location. Exits with the
+# builtin's status on failure unless `--no-exit` is given.
 #
 # Arguments:
 #   - Optional leading `--no-exit` flag to return the failure status instead of
 #     exiting.
 #   - The builtin's name followed by its arguments (e.g. `set -o pipefail`).
-#
-# Side effects:
-#   - Suppresses the builtin's stderr.
-#   - Exits with the builtin's status on failure, unless `--no-exit` is given,
-#     in which case the status is returned to the caller.
 ################################################################################
 _bx::overrides::execute_builtin_as_caller() {
   if [[ ${BASH_SOURCE[1]-} != "${__BX_OVERRIDES_PATH__}/"* ]]; then

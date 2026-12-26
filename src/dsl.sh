@@ -3,13 +3,8 @@
 # Domain Specific Language to be used within a Bashfile.
 
 ################################################################################
-# Invoke a recipe from another recipe. Reset shell options before invocation,
-# ensuring consistent behavior whether invoked standalone or from another
-# recipe. Restore the shell options afterward, so the invoking recipe can
-# continue execution with its original settings.
-#
-# Shell options are captured and reset inside `{ ... } 2>/dev/null` to suppress
-# bx internal's xtrace output if the invoking recipe had `set -x` enabled.
+# Invoke a recipe from another recipe, resetting and restoring shell options
+# around the invocation.
 #
 # Arguments:
 #   recipe - The recipe name to invoke.

@@ -11,9 +11,6 @@ __BX_EXIT_TRAP_USER_ACTION__=""
 #
 # Arguments:
 #   action - The action passed to the `trap` builtin; an empty string clears it.
-#
-# Side effects:
-#   Sets __BX_EXIT_TRAP_USER_ACTION__.
 ################################################################################
 _bx::exit_trap::set_user_action() {
   __BX_EXIT_TRAP_USER_ACTION__="${1:-}"
@@ -30,19 +27,13 @@ _bx::exit_trap::installed() {
 }
 
 ################################################################################
-# Install bx's EXIT trap.
+# Install bx's EXIT trap, wrapping any user-defined EXIT trap action.
 #
-# The trap captures the shell's exit status, runs the user action recorded by
-# `_bx::exit_trap::set_user_action` with that status visible as `$?`,  and
-# reports failures with `_bx::exit_trap::execute`.
+# The trap first runs the original user action, then reports the recipe failure.
 #
 # Globals:
 #   __BX_EXIT_TRAP_USER_ACTION__ - The user action to run from the trap.
-#
-# Side effects:
-#   - Replaces the shell's EXIT trap with bx's EXIT trap wrapper around the
-#     user action.
-#   - Sets __BX_EXIT_TRAP_INSTALLED__ to true.
+#   __BX_EXIT_TRAP_INSTALLED__   - Whether bx's EXIT trap is installed.
 ################################################################################
 _bx::exit_trap::install() {
   builtin trap '
@@ -74,14 +65,8 @@ _bx::exit_trap::install() {
 ################################################################################
 # Reinstall bx's EXIT trap after a recipe changes its traps.
 #
-# The user action is taken from __BX_EXIT_TRAP_USER_ACTION__, which the `trap`
-# override keeps up to date; it is not read back from the shell.
-#
 # Globals:
 #   __BX_EXIT_TRAP_INSTALLED__ - Whether bx's EXIT trap is installed.
-#
-# Side effects:
-#   Replaces the shell's EXIT trap when bx's EXIT trap was installed.
 ################################################################################
 _bx::exit_trap::restore() {
   [[ ${__BX_EXIT_TRAP_INSTALLED__} == "${__BOOL_TRUE__}" ]] || return

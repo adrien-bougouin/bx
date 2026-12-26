@@ -33,10 +33,6 @@ _bx::annotations::register "@default"
 #
 # Outputs:
 #   The default recipe name when `-o` is not used.
-#
-# Side effects:
-#   Assigns the default recipe name to the variable named by
-#   `default_recipe_var` when `-o` is used.
 ################################################################################
 _bx::recipe_registry::default() {
   local output_options=()

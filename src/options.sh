@@ -24,9 +24,6 @@ _bx::options::recipe_trace_enabled() {
 
 ################################################################################
 # Disable recipe-level traces.
-#
-# Side effects:
-#   Sets __BX_OPTION_RECIPE_TRACE__ to false.
 ################################################################################
 _bx::options::disable_recipe_trace() {
   __BX_OPTION_RECIPE_TRACE__="${__BOOL_FALSE__}"
@@ -44,9 +41,6 @@ _bx::options::xtrace_enabled() {
 
 ################################################################################
 # Disable xtrace output.
-#
-# Side effects:
-#   Sets __BX_OPTION_XTRACE__ to false.
 ################################################################################
 _bx::options::disable_xtrace() {
   __BX_OPTION_XTRACE__="${__BOOL_FALSE__}"
@@ -64,9 +58,6 @@ _bx::options::auto_confirm_enabled() {
 
 ################################################################################
 # Enable automatic confirmation.
-#
-# Side effects:
-#   Sets __BX_OPTION_AUTO_CONFIRM__ to true.
 ################################################################################
 _bx::options::enable_auto_confirm() {
   __BX_OPTION_AUTO_CONFIRM__="${__BOOL_TRUE__}"
@@ -74,9 +65,6 @@ _bx::options::enable_auto_confirm() {
 
 ################################################################################
 # Disable automatic confirmation.
-#
-# Side effects:
-#   Sets __BX_OPTION_AUTO_CONFIRM__ to false.
 ################################################################################
 _bx::options::disable_auto_confirm() {
   __BX_OPTION_AUTO_CONFIRM__="${__BOOL_FALSE__}"

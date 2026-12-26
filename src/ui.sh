@@ -5,10 +5,6 @@
 ################################################################################
 # Prompt the user for a yes/no confirmation.
 #
-# Displays a formatted confirmation message (with "[y/N]" suffix) and waits for
-# a single character response. Returns true if the user confirms with "y" or
-# "Y", false otherwise.
-#
 # Arguments:
 #   message - The confirmation message text.
 #

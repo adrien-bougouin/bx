@@ -72,9 +72,6 @@ _bx::recipe::invoke() {
 #                       invocation.
 #   invocation        - The invocation string to canonicalize.
 #
-# Side effects:
-#   Assigns the canonical invocation to the variable named by `invocation_var`.
-#
 # Returns:
 #   0 on success, 1 when the invocation is invalid.
 ################################################################################

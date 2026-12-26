@@ -5,16 +5,11 @@
 _bx::recipe_registry::register_ignore_patterns "^set$"
 
 ################################################################################
-# Override the `set` builtin to align xtrace with bx's quiet option.
+# Override the `set` builtin to align xtrace with bx's quiet option, reporting
+# invalid arguments relative to the caller.
 #
 # Arguments:
 #   - The arguments to pass to the `set` builtin.
-#
-# Side effects:
-#   - Disables xtrace while the real builtin executes, to not expose bx
-#     internals.
-#   - Forces xtrace off when `_bx::options::xtrace_enabled` returns false.
-#   - Reports invalid arguments relative to the caller.
 ################################################################################
 set() {
   {

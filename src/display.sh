@@ -90,8 +90,6 @@ _bx::display::error() {
 ################################################################################
 # Print a trace message to stderr.
 #
-# The trace formatting is consistent with xtrace's repeat character.
-#
 # Formatting:
 #   - {{indent}}: 4 space indentation
 #

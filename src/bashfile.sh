@@ -17,10 +17,6 @@ __BX_BASHFILE_PATH__=
 # Outputs:
 #   The loaded Bashfile path, or an empty string when no Bashfile was loaded,
 #   when `-o` is not used.
-#
-# Side effects:
-#   Assigns the loaded Bashfile path to the variable named by `path_var` when
-#   `-o` is used.
 ################################################################################
 _bx::bashfile::loaded_path() {
   local loaded_bashfile_path=""
