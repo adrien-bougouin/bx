@@ -1,5 +1,18 @@
 #!/usr/bin/env bash
+#
+# Uninstallation logic for the bx-uninstall command.
 
+################################################################################
+# Uninstall bx from its installation path via the local Bashfile's `uninstall`
+# recipe, then remove the installation directory unless it is a Git checkout.
+# Aborts when the installation cannot be confirmed.
+#
+# Globals:
+#   __BX_CONSTANT_COMMAND_NAME__ - Command name used in the prefix.
+#
+# Outputs:
+#   Writes status and error messages to stdout/stderr.
+################################################################################
 _bx::uninstall::main() {
   set -euo pipefail
 

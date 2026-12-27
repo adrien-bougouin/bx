@@ -1,4 +1,6 @@
 #!/usr/bin/env bash
+#
+# Build and version constants.
 
 __BX_CONSTANT_AUTHOR__="adrien-bougouin"
 __BX_CONSTANT_COMMAND_NAME__="bx"

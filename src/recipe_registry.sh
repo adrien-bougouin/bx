@@ -49,8 +49,7 @@ _bx::recipe_registry::full_ignore_pattern() {
 # functions and annotations, and load annotations for each registered recipe.
 #
 # Globals:
-#   __BX_RECIPE_IGNORE_PATTERNS__ - Ignore patterns.
-#   __BX_RECIPES__                - Registered recipe names, made readonly.
+#   __BX_RECIPES__ - Registered recipe names, made readonly.
 ################################################################################
 _bx::recipe_registry::load() {
   local ignore_pattern

@@ -1,5 +1,22 @@
 #!/usr/bin/env bash
+#
+# Main entry point for the bx runtime.
 
+################################################################################
+# Run bx: source its runtime modules, parse CLI options, load the Bashfile and
+# recipe registry, then dispatch version, help, completion, listing, the
+# requested recipe invocations, or the default recipe.
+#
+# Globals:
+#   __BX_CONSTANT_COMMAND_NAME__ - Command name displayed in messages.
+#   __BX_CONSTANT_VERSION__      - Version displayed for `--version`.
+#
+# Arguments:
+#   ... - The CLI arguments to parse.
+#
+# Outputs:
+#   Writes CLI responses, recipe output, and diagnostics as applicable.
+################################################################################
 _bx::main() {
   builtin set -euo pipefail
 
@@ -34,7 +51,18 @@ _bx::main() {
   _bx::exit_trap::install
 
   ##############################################################################
-
+  # Print an error message prefixed with the command name and exit with status
+  # 1.
+  #
+  # Globals:
+  #   __BX_CONSTANT_COMMAND_NAME__ - Command name displayed in the error.
+  #
+  # Arguments:
+  #   message - The error message text.
+  #
+  # Outputs:
+  #   Writes the formatted error message to stderr.
+  ##############################################################################
   _bx::abort() {
     _bx::display::error "{{bold}}${__BX_CONSTANT_COMMAND_NAME__}:{{normal}} $1"
 

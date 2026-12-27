@@ -1,5 +1,20 @@
 #!/usr/bin/env bash
+#
+# Update logic for the bx-update command.
 
+################################################################################
+# Update bx to the latest released version. Verifies that the installation is
+# not a Git checkout, downloads the release archive and SHA256SUMS, verifies
+# the archive checksum, swaps it into place, and displays new changelog entries.
+#
+# Globals:
+#   __BX_CONSTANT_AUTHOR__       - Author used to build the repository name.
+#   __BX_CONSTANT_COMMAND_NAME__ - Command name used in the prefix.
+#   __BX_CONSTANT_VERSION__      - Currently installed version.
+#
+# Outputs:
+#   Writes status, changelog, and error messages to stdout/stderr.
+################################################################################
 _bx::update::main() {
   set -euo pipefail
 
@@ -24,12 +39,35 @@ _bx::update::main() {
   readonly __BX_DISPLAY_PREFIX__
   readonly __BX_REPOSITORY__
 
+  ##############################################################################
+  # Print an error message prefixed with the updater name and exit with status
+  # 1.
+  #
+  # Globals:
+  #   __BX_DISPLAY_PREFIX__ - Prefix for error messages.
+  #
+  # Arguments:
+  #   message - The error message text.
+  #
+  # Outputs:
+  #   Writes the formatted error message to stderr.
+  ##############################################################################
   _bx::update::abort() {
     _bx::display::error "${__BX_DISPLAY_PREFIX__} $1"
 
     exit 1
   }
 
+  ##############################################################################
+  # Query GitHub's latest release API for the newest bx version. Aborts when the
+  # version cannot be determined.
+  #
+  # Globals:
+  #   __BX_REPOSITORY__ - GitHub `owner/repo` of bx releases.
+  #
+  # Outputs:
+  #   The latest version number to stdout.
+  ##############################################################################
   _bx::update::latest_version() {
     local api_info
 
@@ -51,6 +89,16 @@ _bx::update::main() {
     _bx::update::abort "Cannot confirm the latest release version of bx!"
   }
 
+  ##############################################################################
+  # Verify a downloaded archive against an expected SHA256 checksum.
+  #
+  # Arguments:
+  #   filepath - Path to the archive to verify.
+  #   file_sha - Expected SHA256 checksum.
+  #
+  # Returns:
+  #   0 (true) if the checksum matches, 1 (false) otherwise.
+  ##############################################################################
   _bx::update::check_checksum() {
     local filepath="$1"
     local file_sha="$2"
@@ -66,6 +114,17 @@ _bx::update::main() {
     printf "%s  %s" "${file_sha}" "${filepath}" | "${shasum_cmd[@]}" -c - >/dev/null
   }
 
+  ##############################################################################
+  # Print changelog entries added after a given version. Does nothing when the
+  # changelog file is missing.
+  #
+  # Arguments:
+  #   changelog_path   - Path to the changelog file.
+  #   previous_version - Version whose section marks the end of the new entries.
+  #
+  # Outputs:
+  #   Writes the new changelog entries to stdout.
+  ##############################################################################
   _bx::update::display_changelog() {
     local changelog_path="$1"
     local previous_version="$2"

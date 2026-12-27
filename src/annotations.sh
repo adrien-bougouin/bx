@@ -1,13 +1,36 @@
 #!/usr/bin/env bash
+#
+# Annotation registration and recipe annotation parsing.
 
 __BX_ANNOTATIONS__=()
 
 __BX_RECIPE_ANNOTATION_START_PATTERN__='\{ *$'
 
+################################################################################
+# Register an annotation name.
+#
+# Globals:
+#   __BX_ANNOTATIONS__ - Registered annotation names.
+#
+# Arguments:
+#   annotation - The annotation name to register (e.g. `@help`).
+################################################################################
 _bx::annotations::register() {
   __BX_ANNOTATIONS__+=("$1")
 }
 
+################################################################################
+# Check whether a line head is a registered annotation.
+#
+# Globals:
+#   __BX_ANNOTATIONS__ - Registered annotation names.
+#
+# Arguments:
+#   candidate - The line head to check.
+#
+# Returns:
+#   0 (true) if the candidate is a registered annotation, 1 (false) otherwise.
+################################################################################
 _bx::annotations::include() {
   if ((${#__BX_ANNOTATIONS__[@]} == 0)); then
     return "${__BOOL_FALSE__}"
@@ -25,6 +48,21 @@ _bx::annotations::include() {
   return "${__BOOL_FALSE__}"
 }
 
+################################################################################
+# Parse and evaluate annotations in a recipe's body. Pushes the recipe onto the
+# annotation parsing stack while parsing and pops it afterward. Aborts when an
+# annotation appears after executable code.
+#
+# Globals:
+#   __BX_RECIPE_ANNOTATION_START_PATTERN__ - Pattern matching the start of a
+#                                            recipe body.
+#
+# Arguments:
+#   recipe - The name of the recipe whose annotations are to be loaded.
+#
+# Outputs:
+#   Writes an error message to stderr and exits when an annotation is misplaced.
+################################################################################
 _bx::recipe::load_annotations() {
   local recipe
 

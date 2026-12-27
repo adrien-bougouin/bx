@@ -1,9 +1,18 @@
 #!/usr/bin/env bash
+#
+# Annotation for marking recipes that require confirmation.
 
 __BX_RECIPES_TO_CONFIRM__=()
 
 _bx::annotations::register "@confirm"
 
+################################################################################
+# Register the recipe currently being parsed as requiring confirmation. Does
+# nothing when called outside of annotation parsing.
+#
+# Globals:
+#   __BX_RECIPES_TO_CONFIRM__ - Names of recipes requiring confirmation.
+################################################################################
 @confirm() {
   if ! _bx::annotation_parsing_stack::is_empty; then
     local recipe
@@ -14,6 +23,19 @@ _bx::annotations::register "@confirm"
   fi
 }
 
+################################################################################
+# Check whether a recipe requires interactive confirmation. Always false when
+# automatic confirmation is enabled.
+#
+# Globals:
+#   __BX_RECIPES_TO_CONFIRM__ - Names of recipes requiring confirmation.
+#
+# Arguments:
+#   recipe - The recipe name to check.
+#
+# Returns:
+#   0 (true) if the recipe requires confirmation, 1 (false) otherwise.
+################################################################################
 _bx::recipe::must_confirm() {
   _bx::options::auto_confirm_enabled && return "${__BOOL_FALSE__}" || true
 

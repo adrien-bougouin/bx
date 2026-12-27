@@ -1,5 +1,21 @@
 #!/usr/bin/env bash
+#
+# Shell configuration emitted by the bx-shellenv command.
 
+################################################################################
+# Print shell commands that add bx's bin directory to PATH and set up shell
+# completion when supported. Does nothing when the bin directory is already on
+# PATH or the shell is unsupported.
+#
+# Globals:
+#   __BX_CONSTANT_COMMAND_NAME__ - Command name used for completion files.
+#
+# Arguments:
+#   shell - (Optional) Shell name; defaults to the basename of `SHELL`.
+#
+# Outputs:
+#   Writes shell configuration commands to stdout.
+################################################################################
 _bx::shellenv::main() {
   set -euo pipefail
 

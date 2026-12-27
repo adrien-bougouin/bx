@@ -12,9 +12,7 @@ _bx::annotations::register "@default"
 # of annotation parsing.
 #
 # Globals:
-#   __BX_ANNOTATION_PARSING_STACK__ - Stack where recipes under annotation
-#                                     parsing are stored.
-#   __BX_RECIPE_DEFAULT__           - Name of the default recipe.
+#   __BX_RECIPE_DEFAULT__ - Name of the default recipe.
 ################################################################################
 @default() {
   if ! _bx::annotation_parsing_stack::is_empty; then
