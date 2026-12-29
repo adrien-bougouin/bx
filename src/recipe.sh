@@ -22,6 +22,10 @@ readonly __BX_RECIPE_CANONICAL_QUOTE_ESCAPE__
 #   Writes recipe-level traces to stderr when recipe tracing is enabled, a
 #   warning when a re-invocation is skipped, and a confirmation prompt when
 #   required.
+#
+# Returns:
+#   0 on success (or when a re-invocation is skipped), or the exit status
+#   of the invoked recipe.
 ################################################################################
 _bx::recipe::invoke() {
   local invocation_tokens
@@ -63,24 +67,31 @@ _bx::recipe::invoke() {
   local invocation_level
 
   _bx::invocation_stack::push "${canonical_invocation}"
-
   _bx::invocation_stack::size -o invocation_level
 
   if _bx::options::recipe_trace_enabled; then
     _bx::display::trace "${invocation_level}" "{{bold}}${canonical_invocation}{{normal}} {"
   fi
 
+  local invocation_status
+
   eval "${invocation}"
 
   # Don't let shell options changed by the last invoked recipe bleed out.
   # Use `{ ... } 2>/dev/null` in case the invoking recipe did `set -x`.
-  { _bx::utils::shell::reset_options; } 2>/dev/null
+  {
+    invocation_status="$?"
+
+    _bx::utils::shell::reset_options
+  } 2>/dev/null
 
   if _bx::options::recipe_trace_enabled; then
     _bx::display::trace "${invocation_level}" "}"
   fi
 
   _bx::invocation_stack::pop
+
+  return "${invocation_status}"
 }
 
 ################################################################################

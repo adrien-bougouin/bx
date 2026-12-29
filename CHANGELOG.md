@@ -5,6 +5,9 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+### Fixed
+- Propagate nested recipe failures from `bx::invoke` in conditional contexts: stop the invocation chain at the failing recipe and return its exit status instead of silently succeeding.
+
 ## [0.23.2] - 2026-12-25
 Minor performance improvements.
 

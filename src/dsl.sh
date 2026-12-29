@@ -4,11 +4,16 @@
 
 ################################################################################
 # Invoke a recipe from another recipe, resetting and restoring shell options
-# around the invocation.
+# around the invocation. Stops at the first failed recipe without invoking
+# the remaining ones.
 #
 # Arguments:
 #   recipe - The recipe name to invoke.
 #   args   - Additional arguments forwarded to the recipe.
+#
+# Returns:
+#   0 when all invoked recipes succeed, or the exit status of the first
+#   failed recipe.
 ################################################################################
 bx::invoke() {
   {
@@ -31,10 +36,18 @@ bx::invoke() {
     shift
   fi
 
+  local invocation_status=0
+
   while (($# > 0)); do
     _bx::recipe::invoke "$1"
 
-    shift
+    invocation_status="$?"
+
+    if [[ ${invocation_status} == 0 ]]; then
+      shift
+    else
+      break
+    fi
   done
 
   if [[ ${temporary_auto_confirm} == "${__BOOL_TRUE__}" ]]; then
@@ -42,4 +55,6 @@ bx::invoke() {
   fi
 
   _bx::utils::shell::restore_options "${options}"
+
+  { return "${invocation_status}"; } 2>/dev/null
 }
