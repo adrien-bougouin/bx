@@ -5,6 +5,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+## [0.23.3] - 2026-12-29
 ### Fixed
 - Propagate nested recipe failures from `bx::invoke` in conditional contexts: stop the invocation chain at the failing recipe and return its exit status instead of silently succeeding.
 
@@ -277,7 +278,8 @@ Initial release.
 - Keep function recipes in the same scope and run subprocess recipes in a fork.
 - Support the `-f`/`--file`/`--bashfile`, `-h`/`--help`, `-l`/`--list`, `-q`/`--quiet`, `-v`/`--version`, and `--` options.
 
-[Unreleased]: https://github.com/adrien-bougouin/bx/compare/v0.23.2...HEAD
+[Unreleased]: https://github.com/adrien-bougouin/bx/compare/v0.23.3...HEAD
+[0.23.3]: https://github.com/adrien-bougouin/bx/compare/v0.23.2...v0.23.3
 [0.23.2]: https://github.com/adrien-bougouin/bx/compare/v0.23.1...v0.23.2
 [0.23.1]: https://github.com/adrien-bougouin/bx/compare/v0.23.0...v0.23.1
 [0.23.0]: https://github.com/adrien-bougouin/bx/compare/v0.22.0...v0.23.0
