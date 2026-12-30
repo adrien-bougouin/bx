@@ -90,6 +90,11 @@ Options:
         (automatically confirm).
 ```
 
+## Important Note
+`bx` sources the `Bashfile` on every execution, including `bx --list`, and shell completion on `Tab`.
+Any instruction in the `Bashfile` global scope therefore runs before recipes are listed or invoked, including when the `Bashfile` was found by upward lookup in a parent directory.
+Prefer using the `Bashfile` global scope to build variables and declare functions, and place commands with side effects inside recipes: they will then run only when explicitly invoked.
+
 ## Key Features
 ### `Bashfile` lookup
 `bx` looks for the nearest `Bashfile`, walking up the directory tree from the current working directory, allowing invocation of recipes from any subdirectory of a project.

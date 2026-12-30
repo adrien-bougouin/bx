@@ -4,6 +4,9 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
+### Changed
+- Shell completion no longer evaluates recipe annotations; it still sources the `Bashfile`.
+- Document that `--list` and shell completion source the `Bashfile`, and recommend keeping top-level scope for variables and function definitions rather than commands with side effects.
 
 ## [0.23.3] - 2026-12-29
 ### Fixed

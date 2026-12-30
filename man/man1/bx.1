@@ -44,6 +44,15 @@ directory tree from the current working directory (see FILES below).
 This allows recipes to be invoked from any subdirectory of a project.
 However, the user is responsible for ensuring the \fIBashfile\fR works
 regardless of the directory \fIbx\fR is invoked from.
+.PP
+\fIbx\fR sources the \fIBashfile\fR on every execution, including shell
+completion on \fBTab\fR.
+Any instruction in the \fIBashfile\fR global scope therefore runs before
+recipes are listed or invoked, including when the \fIBashfile\fR was found by
+upward lookup in a parent directory.
+Prefer using the \fIBashfile\fR global scope to build variables and
+declare functions, and place commands with side effects inside recipes:
+they then run only when explicitly invoked.
 .SH OPTIONS
 .TP 0.5i
 \fB\-f\fR \fIfile\fR, \fB\-\-file\fR=\fIfile\fR, \fB\-\-bashfile\fR=\fIfile\fR

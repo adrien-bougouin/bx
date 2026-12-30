@@ -46,7 +46,8 @@ _bx::recipe_registry::full_ignore_pattern() {
 
 ################################################################################
 # Populate the recipe registry from declared Bash functions, excluding ignored
-# functions and annotations, and load annotations for each registered recipe.
+# functions and annotations, and load annotations for each registered recipe
+# unless shell completion was requested.
 #
 # Globals:
 #   __BX_RECIPES__ - Registered recipe names, made readonly.
@@ -62,7 +63,9 @@ _bx::recipe_registry::load() {
     [[ ${recipe} =~ ${ignore_pattern} ]] && continue
     _bx::annotations::include "${recipe}" && continue
 
-    _bx::recipe::load_annotations "${recipe}"
+    if ! _bx::cli::completion_requested; then
+      _bx::recipe::load_annotations "${recipe}"
+    fi
 
     __BX_RECIPES__+=("${recipe}")
   done < <(declare -F)
