@@ -79,7 +79,6 @@ Feature: Recipe--Arguments
       | recipe-1 arg-1 "     |
       | recipe-1 arg-1 )     |
 
-  @todo
   Scenario: Invoke with side-effect arguments
     Given the Bashfile
       ```bash

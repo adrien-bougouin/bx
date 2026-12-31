@@ -28,22 +28,22 @@ readonly __BX_RECIPE_CANONICAL_QUOTE_ESCAPE__
 #   of the invoked recipe.
 ################################################################################
 _bx::recipe::invoke() {
+  local raw_invocation="$1"
+  local resolved_invocation=()
+
   local recipe
-  local raw_invocation
-  local invocation_tokens
+  local raw_invocation_tokens
   local canonical_invocation
   local invocation_level
   local invocation_status
 
-  raw_invocation="$1"
+  read -r -a raw_invocation_tokens <<<"${raw_invocation}"
 
-  read -r -a invocation_tokens <<<"${raw_invocation}"
-
-  if ((${#invocation_tokens[@]} == 0)); then
+  if ((${#raw_invocation_tokens[@]} == 0)); then
     _bx::abort "Invalid recipe invocation \`${raw_invocation}\`!"
   fi
 
-  recipe="${invocation_tokens[0]}"
+  recipe="${raw_invocation_tokens[0]}"
 
   if ! _bx::recipe_registry::include "${recipe}"; then
     if [[ ${recipe} == _* ]] && declare -F "${recipe}" &>/dev/null; then
@@ -53,7 +53,12 @@ _bx::recipe::invoke() {
     fi
   fi
 
-  if ! _bx::recipe::canonicalize_invocation -o canonical_invocation "${raw_invocation}"; then
+  if ! {
+    _bx::recipe::resolve_invocation \
+      --resolved-invocation-output resolved_invocation \
+      --canonicalized-invocation-output canonical_invocation \
+      "${raw_invocation}"
+  }; then
     _bx::abort "Invalid recipe invocation \`${raw_invocation}\`!"
   fi
 
@@ -76,7 +81,9 @@ _bx::recipe::invoke() {
     _bx::display::trace "${invocation_level}" "{{bold}}${canonical_invocation}{{normal}} {"
   fi
 
-  eval "${raw_invocation}"
+  ##############################################################################
+  "${resolved_invocation[@]}"
+  ##############################################################################
 
   # Don't let shell options changed by the last invoked recipe bleed out.
   # Use `{ ... } 2>/dev/null` in case the invoking recipe did `set -x`.
@@ -96,30 +103,43 @@ _bx::recipe::invoke() {
 }
 
 ################################################################################
-# Canonicalize a recipe invocation string.
+# Resolve a recipe invocation string into an argument array and its canonical
+# string representation.
 #
 # Arguments:
-#   -o invocation_var - Name of the variable to receive the canonical
-#                       invocation.
-#   invocation        - The invocation string to canonicalize.
+#   --resolved-invocation-output var      - Name of the array variable to
+#                                           receive the resolved invocation.
+#   --canonicalized-invocation-output var - Name of the variable to receive
+#                                           the canonical invocation.
+#   invocation                            - The invocation string to resolve.
 #
 # Returns:
 #   0 on success, 1 when the invocation is invalid.
 ################################################################################
-_bx::recipe::canonicalize_invocation() {
-  local output_var=""
+_bx::recipe::resolve_invocation() {
+  local resolved_invocation_var=""
+  local canonicalized_invocation_var=""
+
   local invocation=()
   local canonical_parts=()
 
-  case "${1:-} ${2:-}" in
-    '-o '?*)
-      output_var="$2"
-      shift 2
-      ;;
-    *)
-      _bx::abort "internal error: ${FUNCNAME[0]}: expected -o <var>!"
-      ;;
-  esac
+  while (($# > 1)); do
+    case "$1" in
+      --resolved-invocation-output) resolved_invocation_var="$2" ;;
+      --canonicalized-invocation-output) canonicalized_invocation_var="$2" ;;
+      *) break ;;
+    esac
+
+    shift 2
+  done
+
+  if [[ -z ${resolved_invocation_var} ]]; then
+    _bx::abort "internal error: ${FUNCNAME[0]}: expected --resolved-invocation-output <var>!"
+  fi
+
+  if [[ -z ${canonicalized_invocation_var} ]]; then
+    _bx::abort "internal error: ${FUNCNAME[0]}: expected --canonicalized-invocation-output <var>!"
+  fi
 
   # Safely inject invocation component into array, preserving quote boundaries.
   # For instance, with invocation `recipe "arg 1" "arg 2"`
@@ -148,5 +168,6 @@ _bx::recipe::canonicalize_invocation() {
     canonical_parts+=("${arg}")
   done
 
-  printf -v "${output_var}" "%s" "${canonical_parts[*]}"
+  eval "${resolved_invocation_var}=(\"\${invocation[@]}\")"
+  printf -v "${canonicalized_invocation_var}" "%s" "${canonical_parts[*]}"
 }
