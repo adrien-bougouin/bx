@@ -78,3 +78,30 @@ Feature: Recipe--Arguments
       | MALFORMED INVOCATION |
       | recipe-1 arg-1 "     |
       | recipe-1 arg-1 )     |
+
+  @todo
+  Scenario: Invoke with side-effect arguments
+    Given the Bashfile
+      ```bash
+      recipe() {
+        echo "'recipe' invocation:   $#, '${1:-}', '${2:-}'"
+        echo "'recipe' side-effects: $(wc -l < side-effects.log | tr -d ' ')"
+      }
+      ```
+    And the shell environment
+      """
+      SIDE_EFFECT='$(echo side-effect >> side-effects.log; echo arg-1)'
+      """
+    When invoking
+      | RECIPE                |
+      | recipe ${SIDE_EFFECT} |
+    Then bx outputs to stdout
+      """
+      'recipe' invocation:   1, 'arg-1', ''
+      'recipe' side-effects: 1
+      """
+    And bx outputs to stderr
+      | FORMAT       | CONTENT      |
+      | bx-trace-in  | recipe arg-1 |
+      | bx-trace-out |              |
+    And bx succeeds
