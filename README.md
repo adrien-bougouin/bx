@@ -225,7 +225,16 @@ bx -q change-global--subprocess print-global
 ```
 
 ### Recipe traces
-`bx` prints a trace line to standard error before and after each invoked recipe, prefixed consistently with `PS4` (default `+`).
+`bx` prints a trace line to standard error before and after each invoked recipe, prefixed with a character consistent with `PS4` (default `+`).
+Nested recipes are annotated with their invocation level, and closing traces name the completed recipe.
+
+```
++ top-level-recipe {
++ [2] nested-recipe {
++ [2] } # nested-recipe
++ } # top-level-recipe
+```
+
 Use `-q` (or `--quiet`) to disable traces for a single invocation.
 To disable recipe traces by default, export `BX_RECIPE_TRACE=0`.
 

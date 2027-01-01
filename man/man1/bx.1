@@ -173,14 +173,15 @@ cleanup has run.
 Unless \fB\-q\fR (or \fB\-\-quiet\fR) is given, \fIbx\fR prints a trace line to
 standard error before and after each invoked recipe.
 The trace is prefixed with a character consistent with \fBPS4\fR (default
-\fB+\fR), and repeated once per nesting level:
+\fB+\fR), nested recipes are annotated with their invocation level, and
+closing lines name the completed recipe:
 .PP
 .RS
 .nf
 + top-level-recipe {
-++ nested-recipe {
-++ }
-+ }
++ [2] nested-recipe {
++ [2] } # nested-recipe
++ } # top-level-recipe
 .fi
 .RE
 .PP

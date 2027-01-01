@@ -88,7 +88,7 @@ _bx::display::error() {
 }
 
 ################################################################################
-# Print a trace message to stderr.
+# Print a trace message to stderr, using the first character of xtrace's PS4.
 #
 # Formatting:
 #   - {{indent}}: 4 space indentation
@@ -106,23 +106,23 @@ _bx::display::error() {
 #   Writes the formatted message to stderr.
 #   For instance, with PS4='+ ':
 #     + <message-of-level-1>
-#     ++ <message-of-level-2>
+#     + [2] <message-of-level-2>
 ################################################################################
 _bx::display::trace() {
   local level="$1"
   local trace="$2"
 
   local xtrace_prefix="${PS4:-+}"
-  local xtrace_repeat_character="${xtrace_prefix:0:1}"
+  local xtrace_prefix_character="${xtrace_prefix:0:1}"
 
-  local xtrace_repeated_character=""
+  local level_prefix=""
 
-  local i
-  for ((i = 0; i < level; i++)); do
-    xtrace_repeated_character="${xtrace_repeated_character}${xtrace_repeat_character}"
-  done
+  if ((level > 1)); then
+    level_prefix=" [${level}]"
+  fi
 
-  _bx::display::format "${xtrace_repeated_character} ${trace}\n" >&2
+  _bx::display::format \
+    "${xtrace_prefix_character}${level_prefix} ${trace}\n" >&2
 }
 
 ################################################################################

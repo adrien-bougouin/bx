@@ -94,7 +94,9 @@ _bx::recipe::invoke() {
   } 2>/dev/null
 
   if _bx::options::recipe_trace_enabled; then
-    _bx::display::trace "${invocation_level}" "}"
+    _bx::display::trace \
+      "${invocation_level}" \
+      "} {{dim}}{{bold}}# ${canonical_invocation}{{normal}}"
   fi
 
   _bx::invocation_stack::pop

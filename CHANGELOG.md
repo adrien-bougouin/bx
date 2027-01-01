@@ -8,7 +8,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 - Shell completion no longer evaluates recipe annotations; it still sources the `Bashfile`.
 - Document that `--list` and shell completion source the `Bashfile`, and recommend keeping top-level scope for variables and function definitions rather than commands with side effects.
 - Report unknown and private recipes by name, without including invocation arguments.
-- Trace recipe body commands with a single xtrace repeat character instead of adding one per recipe nesting level.
+- Trace recipe body commands with a single xtrace repeat character instead of adding one per recipe nesting level; tag nested recipe traces with their invocation level and annotate closing traces with the canonical recipe invocation.
 
 ### Fixed
 - Stop running side effects in recipe arguments twice on invocation.

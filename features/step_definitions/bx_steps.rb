@@ -118,11 +118,9 @@ def build_expected_output_line(data, invocation_stack: [])
   when 'bx-trace-in'
     invocation_stack << canonicalize_recipe_invocation(content)
 
-    "#{'+' * invocation_stack.size} #{invocation_stack.last} {"
+    "+#{build_trace_level_prefix(invocation_stack)} #{invocation_stack.last} {"
   when 'bx-trace-out'
-    invocation_stack.pop
-
-    "#{'+' * (invocation_stack.size + 1)} }"
+    "+#{build_trace_level_prefix(invocation_stack)} } # #{invocation_stack.pop}"
   when 'bx-skip'
     canonical_recipe_invocation = canonicalize_recipe_invocation(content)
 
@@ -142,6 +140,10 @@ def build_confirmation_string(recipe_invocation)
   )
 
   "bx: Invoke recipe `#{canonical_recipe_invocation}`? [y/N] "
+end
+
+def build_trace_level_prefix(invocation_stack)
+  invocation_stack.size > 1 ? " [#{invocation_stack.size}]" : ''
 end
 
 # Format test arguments as expected from bx's canonicalization.
