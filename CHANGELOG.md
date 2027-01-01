@@ -4,6 +4,8 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
+
+## [0.24.0] - 2027-01-02
 ### Changed
 - Shell completion no longer evaluates recipe annotations; it still sources the `Bashfile`.
 - Document that `--list` and shell completion source the `Bashfile`, and recommend keeping top-level scope for variables and function definitions rather than commands with side effects.
@@ -286,7 +288,8 @@ Initial release.
 - Keep function recipes in the same scope and run subprocess recipes in a fork.
 - Support the `-f`/`--file`/`--bashfile`, `-h`/`--help`, `-l`/`--list`, `-q`/`--quiet`, `-v`/`--version`, and `--` options.
 
-[Unreleased]: https://github.com/adrien-bougouin/bx/compare/v0.23.3...HEAD
+[Unreleased]: https://github.com/adrien-bougouin/bx/compare/v0.24.0...HEAD
+[0.24.0]: https://github.com/adrien-bougouin/bx/compare/v0.23.3...v0.24.0
 [0.23.3]: https://github.com/adrien-bougouin/bx/compare/v0.23.2...v0.23.3
 [0.23.2]: https://github.com/adrien-bougouin/bx/compare/v0.23.1...v0.23.2
 [0.23.1]: https://github.com/adrien-bougouin/bx/compare/v0.23.0...v0.23.1
