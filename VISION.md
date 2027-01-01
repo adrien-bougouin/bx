@@ -21,7 +21,7 @@ Tracing illustrates this principle.
 Like `xtrace`, `bx` derives its trace prefix from `PS4`, so the two interleave cleanly.
 
 ### Keep code simple
-`bx` must support old Bash 3.2 (the version shipped with macOS), so keeping the code thin is a maintenance strategy rather than an aesthetic preference: a smaller bx is easier to trust and to keep working.
+`bx` must support old Bash 3.2 (the version shipped with macOS), so keeping the code thin is a maintenance strategy rather than an aesthetic preference: a smaller `bx` is easier to trust and to keep working.
 
 ### Only implement UX improvements
 `bx` adds behaviour only where the `Bashfile` cannot remove friction on its own--the friction of **invoking** recipes, rather than of **authoring** them.
