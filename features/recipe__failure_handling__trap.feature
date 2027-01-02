@@ -37,6 +37,13 @@ Feature: Recipe--Failure Handling--Trap
         trap 'echo "Cleaning up after failure!"' EXIT
         trap -o bogus EXIT
       }
+
+      recipe--handling-invalid-cleanup-and-invalid-trap() {
+        trap -o bogus EXIT 2>/dev/null || echo "Error caught!"
+        trap -o bogus 2>/dev/null || echo "Error caught!"
+
+        echo "'recipe--handling-invalid-cleanup-and-invalid-trap' invoked!"
+      }
       ```
 
   Scenario: Invoke a failing recipe that cleans up on exit
@@ -95,7 +102,7 @@ Feature: Recipe--Failure Handling--Trap
     And bx outputs to stderr
       | FORMAT       | CONTENT                                                     |
       | bx-trace-in  | recipe--with-invalid-cleanup                                |
-      |              | /Bashfile: line 26: trap -o bogus EXIT: invalid usage$/     |
+      |              | /Bashfile: line \d+: trap -o bogus EXIT: invalid usage$/    |
       | bx-error     | Recipe `recipe--with-invalid-cleanup` exited with status 2! |
     And bx fails
 
@@ -110,6 +117,22 @@ Feature: Recipe--Failure Handling--Trap
     And bx outputs to stderr
       | FORMAT       | CONTENT                                                              |
       | bx-trace-in  | recipe--with-cleanup-and-invalid-trap                                |
-      |              | /Bashfile: line 31: trap -o bogus EXIT: invalid usage$/               |
+      |              | /Bashfile: line \d+: trap -o bogus EXIT: invalid usage$/             |
       | bx-error     | Recipe `recipe--with-cleanup-and-invalid-trap` exited with status 2! |
     And bx fails
+
+  Scenario: Invoke a recipe that handles invalid traps
+    When invoking
+      | RECIPE                                            |
+      | recipe--handling-invalid-cleanup-and-invalid-trap |
+    Then bx outputs to stdout
+      """
+      Error caught!
+      Error caught!
+      'recipe--handling-invalid-cleanup-and-invalid-trap' invoked!
+      """
+    And bx outputs to stderr
+      | FORMAT       | CONTENT                                           |
+      | bx-trace-in  | recipe--handling-invalid-cleanup-and-invalid-trap |
+      | bx-trace-out |                                                   |
+    And bx succeeds

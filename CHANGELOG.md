@@ -6,6 +6,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 ## [Unreleased]
 ### Fixed
 - Propagate `set` override's status to allow recipes to handle invalid `set` usage instead of forcing exit.
+- Propagate `trap` override's status to allow recipes to handle invalid `trap` usage instead of forcing exit.
 
 ## [0.24.0] - 2027-01-02
 ### Changed

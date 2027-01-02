@@ -10,6 +10,9 @@ _bx::recipe_registry::register_ignore_patterns "^trap$"
 #
 # Arguments:
 #   - The arguments to pass to the `trap` builtin.
+#
+# Returns:
+#   The builtin trap's own returned status.
 ################################################################################
 trap() {
   {
@@ -23,10 +26,10 @@ trap() {
 
   # Simple non-mutating trap cases.
   if (($# == 0)) || [[ $1 == -l || $1 == -p ]]; then
-    _bx::overrides::execute_builtin_as_caller trap "$@"
+    _bx::overrides::execute_builtin_as_caller trap "$@" || trap_status="$?"
     _bx::utils::shell::restore_options "${options}"
 
-    return
+    { return "${trap_status}"; } 2>/dev/null
   fi
 
   local trap_arguments=("$@")
@@ -60,7 +63,7 @@ trap() {
     user_action=""
   fi
 
-  _bx::overrides::execute_builtin_as_caller --no-exit trap "$@" || trap_status="$?"
+  _bx::overrides::execute_builtin_as_caller trap "$@" || trap_status="$?"
 
   if [[ ${affects_exit} == "${__BOOL_TRUE__}" ]]; then
     if ((trap_status == 0)); then
@@ -70,9 +73,7 @@ trap() {
     _bx::exit_trap::restore
   fi
 
-  if ((trap_status != 0)); then
-    exit "${trap_status}"
-  fi
-
   _bx::utils::shell::restore_options "${options}"
+
+  { return "${trap_status}"; } 2>/dev/null
 }

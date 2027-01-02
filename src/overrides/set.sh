@@ -10,6 +10,9 @@ _bx::recipe_registry::register_ignore_patterns "^set$"
 #
 # Arguments:
 #   - The arguments to pass to the `set` builtin.
+#
+# Returns:
+#   The builtin set's own returned status.
 ################################################################################
 set() {
   {
@@ -24,7 +27,7 @@ set() {
     builtin set +x
   } 2>/dev/null
 
-  _bx::overrides::execute_builtin_as_caller --no-exit set "$@"
+  _bx::overrides::execute_builtin_as_caller set "$@"
 
   {
     local set_status="$?"
