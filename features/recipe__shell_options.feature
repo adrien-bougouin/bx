@@ -146,6 +146,29 @@ Feature: Recipe--Shell Options
       | bx-error    | /Recipe `invalid-recipe` exited with status [12]!$/ |
     And bx fails
 
+  Scenario: Invoke a recipe that handles an invalid shell option
+    Given the Bashfile
+      ```bash
+      recipe() {
+        set -o bogus 2>/dev/null || echo "Error caught!"
+
+        echo "'recipe' invoked!"
+      }
+      ```
+    When invoking
+      | RECIPE |
+      | recipe |
+    Then bx outputs to stdout
+      """
+      Error caught!
+      'recipe' invoked!
+      """
+    And bx outputs to stderr
+      | FORMAT       | CONTENT |
+      | bx-trace-in  | recipe  |
+      | bx-trace-out |         |
+    And bx succeeds
+
   @regression
   Scenario: Invoke a recipe that calls set multiple times and sets xtrace twice
     Given the Bashfile

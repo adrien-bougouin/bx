@@ -24,13 +24,17 @@ set() {
     builtin set +x
   } 2>/dev/null
 
-  _bx::overrides::execute_builtin_as_caller set "$@"
+  _bx::overrides::execute_builtin_as_caller --no-exit set "$@"
 
   {
+    local set_status="$?"
+
     if ! _bx::options::xtrace_enabled; then
       builtin set +x
     elif [[ ${reenable_xtrace} == "${__BOOL_TRUE__}" ]]; then
       builtin set -x
     fi
+
+    return "${set_status}"
   } 2>/dev/null
 }
